@@ -78,7 +78,7 @@ export const LiveDevicePanel: React.FC = () => {
   return (
     <section
       aria-label="ESP32 Device Management"
-      className="bg-white border border-[#E2E8E4] rounded-xl p-4 space-y-3"
+      className="liquid-glass-elevated rounded-3xl p-4 sm:p-5 space-y-3.5 liquid-morph"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
@@ -99,7 +99,7 @@ export const LiveDevicePanel: React.FC = () => {
           <button
             type="button"
             onClick={() => setShowAdd((v) => !v)}
-            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#1B5E3A] text-white text-xs font-semibold"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#0E4937] text-white text-xs font-semibold"
           >
             <Plus className="w-3.5 h-3.5" /> Register Device
           </button>
@@ -133,7 +133,7 @@ export const LiveDevicePanel: React.FC = () => {
           <button
             type="submit"
             disabled={saving}
-            className="inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded-lg bg-[#1B5E3A] text-white text-xs font-semibold disabled:opacity-50"
+            className="inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded-lg bg-[#0E4937] text-white text-xs font-semibold disabled:opacity-50"
           >
             {saving && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
             Save Device
@@ -157,7 +157,7 @@ export const LiveDevicePanel: React.FC = () => {
             return (
               <div
                 key={d.id}
-                className="flex items-center justify-between gap-2 text-xs border border-[#E2E8E4] rounded-lg px-3 py-2"
+                className="flex items-center justify-between gap-2 text-xs liquid-glass-aqua rounded-2xl px-3.5 py-2.5 liquid-morph"
               >
                 <div>
                   <span className="font-mono font-bold text-[#0F1F16]">{d.device_identifier}</span>
