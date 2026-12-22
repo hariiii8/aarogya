@@ -35,6 +35,7 @@ import {
 } from './api/_db/queries';
 import { checkDbHealth } from './api/_db/neon';
 import { listModelVersionsFromNeon, runInferenceForCow, runSupervisedTrainingGate } from './api/_ml/pipeline';
+import { computeFutureHealthIntelligence } from './api/_ml/futureHealth';
 import { analyzeCowHealthTrend, evaluateMonitoringWarnings } from './api/_monitoring/engine';
 
 dotenv.config();
@@ -564,6 +565,36 @@ CRITICAL DOMAIN RULES:
       res.json(data);
     } catch (err: any) {
       res.status(500).json({ error: err?.message || 'Failed to load collection overview' });
+    }
+  });
+
+  app.get('/api/cows/:id/future-health', async (req, res) => {
+    try {
+      const cowId = req.params.id;
+      const [history, df] = await Promise.all([
+        getCowHistoryFromNeon(cowId, 200),
+        getCowDailyFeaturesAndWindow(cowId),
+      ]);
+      if (history.source !== 'neon') {
+        return res.status(503).json({ error: 'Neon unavailable', source: history.source });
+      }
+      const observations = (history.records || []).map((r: any) => ({
+        timestamp: r.recorded_at || r.timestamp || new Date().toISOString(),
+        temperatureC: r.temperature_c ?? r.temperature ?? null,
+        heartRateBpm: r.heart_rate_bpm ?? r.heart_rate ?? null,
+        activityIndex: r.activity_index ?? r.activity ?? null,
+        validationStatus: r.validation_status || 'VALID',
+      }));
+      const b: any = df?.baseline || {};
+      const baseline = {
+        temperatureC: b.mean_temperature_c ?? null,
+        heartRateBpm: b.mean_heart_rate_bpm ?? null,
+        activityIndex: b.mean_activity_index ?? null,
+      };
+      const intelligence = computeFutureHealthIntelligence(cowId, observations, baseline);
+      return res.json({ source: 'neon', intelligence });
+    } catch (err: any) {
+      return res.status(500).json({ error: err?.message || 'Failed to compute future health intelligence' });
     }
   });
 
