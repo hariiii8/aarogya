@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import React, { useState } from 'react';
 import heroCowImg from '../assets/images/indian_dairy_cow_1789880270186.jpg';
+import featureCowImg from '../assets/images/beautiful_dairy_cows_1790002222392.jpg';
 import { BrandLogo } from '../components/BrandLogo';
 import { LanguageCode } from '../types';
 
@@ -199,29 +200,29 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
   const c = WELCOME_COPY[currentLang] || WELCOME_COPY.en;
 
   return (
-    <div id="welcome-landing-page" className="min-h-screen bg-[#FFFFFF] text-[#18352F] flex flex-col">
+    <div id="welcome-landing-page" className="min-h-screen bg-[#F8FAF9] text-[#18352F] flex flex-col scroll-smooth">
       {/* Top Navigation */}
-      <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-emerald-900/10">
+      <header className="sticky top-0 z-30 bg-white/90 backdrop-blur-lg border-b border-[#005F46]/10">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
           <a href="#home" className="flex items-center shrink-0">
             <BrandLogo variant="horizontal" theme="light" size="md" alt="AAROGYA" />
           </a>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-6 text-sm font-semibold text-[#18352F]">
+          <nav className="hidden md:flex items-center gap-7 text-sm font-semibold text-[#18352F]">
             <a href="#home" className="hover:text-[#005F46] transition-colors">{c.navHome}</a>
             <a href="#about" className="hover:text-[#005F46] transition-colors">{c.navAbout}</a>
             <a href="#features" className="hover:text-[#005F46] transition-colors">{c.navFeatures}</a>
-            <div className="flex items-center gap-1 bg-[#DDF3E9]/60 p-1 rounded-xl border border-[#005F46]/15">
+            <div className="flex items-center gap-1 bg-[#DDF3E9]/70 p-1 rounded-xl border border-[#005F46]/15">
               {LANGS.map((l) => (
                 <button
                   key={l.code}
                   type="button"
                   onClick={() => onSelectLang(l.code)}
-                  className={`px-2 py-0.5 rounded-lg text-xs font-bold cursor-pointer transition-colors ${
+                  className={`px-2.5 py-0.5 rounded-lg text-xs font-bold cursor-pointer transition-colors ${
                     currentLang === l.code
-                      ? 'bg-[#005F46] text-white'
-                      : 'text-[#18352F] hover:bg-white'
+                      ? 'bg-[#005F46] text-white shadow-xs'
+                      : 'text-[#18352F] hover:bg-white/80'
                   }`}
                 >
                   {l.label}
@@ -231,7 +232,7 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
             <button
               type="button"
               onClick={onGetStarted}
-              className="px-4 py-2 rounded-xl bg-[#005F46] hover:bg-[#006B50] text-white text-sm font-bold transition-colors cursor-pointer"
+              className="px-5 py-2 rounded-xl bg-[#005F46] hover:bg-[#006B50] active:scale-[0.98] text-white text-sm font-bold transition-all shadow-xs cursor-pointer"
             >
               {c.navLogin}
             </button>
@@ -250,7 +251,7 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
 
         {/* Mobile Menu */}
         {mobileMenuOpen && (
-          <div className="md:hidden border-t border-emerald-900/10 bg-white px-4 py-4 space-y-3">
+          <div className="md:hidden border-t border-[#005F46]/10 bg-white px-4 py-4 space-y-3">
             <div className="flex flex-col gap-2 text-sm font-semibold">
               <a href="#home" onClick={() => setMobileMenuOpen(false)} className="py-1.5">{c.navHome}</a>
               <a href="#about" onClick={() => setMobileMenuOpen(false)} className="py-1.5">{c.navAbout}</a>
@@ -283,118 +284,136 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
         )}
       </header>
 
-      {/* Hero Section */}
-      <section id="home" className="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-16 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-          <div className="space-y-5">
-            <span className="inline-block px-3 py-1 rounded-full bg-[#DDF3E9] text-[#005F46] text-xs font-extrabold tracking-wider uppercase">
+      {/* Immersive Full-Bleed Photographic Hero */}
+      <section id="home" className="relative min-h-[78vh] sm:min-h-[84vh] flex items-center overflow-hidden">
+        <img
+          src={heroCowImg}
+          alt="Healthy dairy cows on a clean green farm in natural daylight"
+          className="absolute inset-0 w-full h-full object-cover object-center scale-[1.01]"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#06241B]/95 via-[#005F46]/75 to-[#06241B]/30" />
+        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#F8FAF9] to-transparent" />
+
+        <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24 w-full">
+          <div className="max-w-2xl space-y-6 text-white">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-[#DDF3E9] text-xs font-extrabold tracking-widest uppercase">
               AAROGYA
             </span>
-            <h1 className="text-3xl sm:text-5xl font-extrabold text-[#18352F] leading-tight">
+            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.08] text-white">
               {c.heroTitle}
             </h1>
-            <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl">
+            <p className="text-base sm:text-xl text-emerald-50/90 leading-relaxed max-w-xl font-normal">
               {c.heroSubtitle}
             </p>
-            <div className="flex flex-wrap items-center gap-3 pt-1">
+            <div className="flex flex-wrap items-center gap-3.5 pt-2">
               <button
                 id="welcome-get-started-hero"
                 type="button"
                 onClick={onGetStarted}
-                className="px-6 py-3.5 rounded-2xl bg-[#005F46] hover:bg-[#006B50] text-white text-base font-bold shadow-md transition-all flex items-center gap-2 cursor-pointer"
+                className="px-7 py-4 rounded-2xl bg-white text-[#005F46] hover:bg-[#DDF3E9] active:scale-[0.98] text-base font-extrabold shadow-xl transition-all flex items-center gap-2 cursor-pointer"
               >
                 <span>{c.getStarted}</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
               <a
                 href="#features"
-                className="px-6 py-3.5 rounded-2xl border border-[#005F46]/25 text-[#005F46] hover:bg-[#DDF3E9]/50 text-base font-bold transition-colors"
+                className="px-7 py-4 rounded-2xl bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/30 text-white text-base font-bold transition-colors"
               >
                 {c.learnMore}
               </a>
             </div>
-            <p className="text-xs sm:text-sm text-slate-500 font-medium flex items-center gap-1.5">
-              <CheckCircle2 className="w-4 h-4 text-[#0B8F69] shrink-0" />
+            <p className="text-xs sm:text-sm text-[#DDF3E9]/90 font-medium flex items-center gap-2 pt-1">
+              <CheckCircle2 className="w-4 h-4 text-[#DDF3E9] shrink-0" />
               <span>{c.reassurance}</span>
             </p>
           </div>
+        </div>
+      </section>
 
-          <div className="relative">
-            <div className="rounded-3xl overflow-hidden shadow-xl border border-emerald-900/10 aspect-[4/3] bg-[#DDF3E9]/40">
+      {/* Asymmetrical Image-Led Features Section */}
+      <section id="features" className="py-16 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6 w-full">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <div className="lg:col-span-5">
+            <div className="rounded-3xl overflow-hidden shadow-2xl border border-[#005F46]/10 aspect-[4/5] bg-[#DDF3E9]/40">
               <img
-                src={heroCowImg}
-                alt="Healthy dairy cows on a clean green farm in natural daylight"
+                src={featureCowImg}
+                alt="Dairy cows resting in a clean green farm environment"
                 className="w-full h-full object-cover object-center"
               />
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* Features Section */}
-      <section id="features" className="bg-[#DDF3E9]/35 py-12 sm:py-16 border-y border-emerald-900/10">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#18352F] text-center mb-8 sm:mb-10">
-            {c.featuresTitle}
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {[
-              { icon: HeartPulse, title: c.f1Title, desc: c.f1Desc },
-              { icon: Bell, title: c.f2Title, desc: c.f2Desc },
-              { icon: BookOpen, title: c.f3Title, desc: c.f3Desc },
-              { icon: MessageCircle, title: c.f4Title, desc: c.f4Desc },
-            ].map((item) => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={item.title}
-                  className="bg-white rounded-2xl p-6 border border-emerald-900/10 shadow-xs space-y-3"
-                >
-                  <div className="w-11 h-11 rounded-xl bg-[#DDF3E9] text-[#005F46] flex items-center justify-center">
-                    <Icon className="w-5 h-5" />
+          <div className="lg:col-span-7 space-y-8">
+            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#18352F]">
+              {c.featuresTitle}
+            </h2>
+            <div className="divide-y divide-[#005F46]/12 border-y border-[#005F46]/12">
+              {[
+                { icon: HeartPulse, title: c.f1Title, desc: c.f1Desc },
+                { icon: Bell, title: c.f2Title, desc: c.f2Desc },
+                { icon: BookOpen, title: c.f3Title, desc: c.f3Desc },
+                { icon: MessageCircle, title: c.f4Title, desc: c.f4Desc },
+              ].map((item) => {
+                const Icon = item.icon;
+                return (
+                  <div key={item.title} className="py-5 flex items-start gap-4">
+                    <div className="w-11 h-11 rounded-2xl bg-[#DDF3E9] text-[#005F46] flex items-center justify-center shrink-0 mt-0.5">
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <div className="space-y-1">
+                      <h3 className="text-lg font-bold text-[#18352F]">{item.title}</h3>
+                      <p className="text-sm sm:text-base text-slate-600 leading-relaxed">{item.desc}</p>
+                    </div>
                   </div>
-                  <h3 className="text-base font-bold text-[#18352F]">{item.title}</h3>
-                  <p className="text-sm text-slate-600 leading-relaxed">{item.desc}</p>
-                </div>
-              );
-            })}
+                );
+              })}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* How It Works Section */}
-      <section id="about" className="py-12 sm:py-16 max-w-6xl mx-auto px-4 sm:px-6 w-full">
-        <h2 className="text-2xl sm:text-3xl font-extrabold text-[#18352F] text-center mb-8 sm:mb-10">
-          {c.howTitle}
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {[
-            { title: c.s1Title, desc: c.s1Desc },
-            { title: c.s2Title, desc: c.s2Desc },
-            { title: c.s3Title, desc: c.s3Desc },
-          ].map((step) => (
-            <div
-              key={step.title}
-              className="rounded-2xl p-6 bg-white border border-emerald-900/10 shadow-xs space-y-2"
-            >
-              <h3 className="text-lg font-bold text-[#005F46]">{step.title}</h3>
-              <p className="text-sm text-slate-600 leading-relaxed">{step.desc}</p>
-            </div>
-          ))}
+      {/* Deep Forest Green "How It Works" Section */}
+      <section id="about" className="bg-gradient-to-br from-[#005F46] via-[#006B50] to-[#18352F] text-white py-16 sm:py-24">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-12 text-center">
+            {c.howTitle}
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
+            {[
+              { num: '01', title: c.s1Title, desc: c.s1Desc },
+              { num: '02', title: c.s2Title, desc: c.s2Desc },
+              { num: '03', title: c.s3Title, desc: c.s3Desc },
+            ].map((step) => (
+              <div
+                key={step.num}
+                className="border-t border-white/20 pt-6 space-y-3"
+              >
+                <span className="text-4xl font-extrabold text-[#DDF3E9]/40 font-mono block">
+                  {step.num}
+                </span>
+                <h3 className="text-xl font-bold text-white">{step.title}</h3>
+                <p className="text-sm sm:text-base text-[#DDF3E9]/90 leading-relaxed">{step.desc}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* Final Call to Action */}
-      <section className="bg-[#005F46] text-white py-12 sm:py-14">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-4">
-          <h2 className="text-2xl sm:text-3xl font-extrabold">{c.ctaTitle}</h2>
-          <p className="text-sm sm:text-base text-emerald-100 max-w-xl mx-auto">{c.ctaDesc}</p>
+      {/* Mint-Surface Closing Call to Action */}
+      <section className="bg-[#DDF3E9]/60 py-16 sm:py-20 border-t border-[#005F46]/10">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 text-center space-y-5">
+          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#18352F]">
+            {c.ctaTitle}
+          </h2>
+          <p className="text-base sm:text-lg text-slate-700 max-w-xl mx-auto leading-relaxed">
+            {c.ctaDesc}
+          </p>
           <div className="pt-2">
             <button
               id="welcome-get-started-cta"
               type="button"
               onClick={onGetStarted}
-              className="px-7 py-3.5 rounded-2xl bg-white text-[#005F46] hover:bg-[#DDF3E9] text-base font-extrabold shadow-md transition-colors cursor-pointer"
+              className="px-8 py-4 rounded-2xl bg-[#005F46] hover:bg-[#006B50] active:scale-[0.98] text-white text-base font-extrabold shadow-lg transition-all cursor-pointer"
             >
               {c.getStarted}
             </button>
@@ -403,7 +422,7 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
       </section>
 
       {/* Footer */}
-      <footer className="bg-[#18352F] text-emerald-100 py-8 mt-auto">
+      <footer className="bg-[#18352F] text-emerald-100 py-10 mt-auto">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <BrandLogo variant="icon" theme="dark" size="sm" alt="AAROGYA" />
@@ -412,11 +431,11 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
               <p className="text-xs text-emerald-200/80">{c.footerDesc}</p>
             </div>
           </div>
-          <div className="flex items-center gap-5 text-xs font-semibold">
-            <a href="#home" className="hover:text-white">{c.navHome}</a>
-            <a href="#about" className="hover:text-white">{c.navAbout}</a>
-            <a href="#features" className="hover:text-white">{c.navFeatures}</a>
-            <button type="button" onClick={onGetStarted} className="hover:text-white cursor-pointer">
+          <div className="flex items-center gap-6 text-xs font-semibold">
+            <a href="#home" className="hover:text-white transition-colors">{c.navHome}</a>
+            <a href="#about" className="hover:text-white transition-colors">{c.navAbout}</a>
+            <a href="#features" className="hover:text-white transition-colors">{c.navFeatures}</a>
+            <button type="button" onClick={onGetStarted} className="hover:text-white transition-colors cursor-pointer">
               {c.navLogin}
             </button>
           </div>
