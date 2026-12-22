@@ -62,7 +62,7 @@ export const Screen8Profile: React.FC<Screen8ProfileProps> = ({
         <div className="flex items-start sm:items-center justify-between gap-3 sm:gap-4">
           <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
             {/* Farmer Avatar */}
-            <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#095343]/80 border border-emerald-500/30 flex items-center justify-center shrink-0 shadow-inner">
+            <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white/15 border-2 border-white/40 flex items-center justify-center shrink-0 shadow-inner">
               <span className="text-3xl sm:text-4xl leading-none select-none" role="img" aria-label={farmerName}>
                 👨‍🌾
               </span>
