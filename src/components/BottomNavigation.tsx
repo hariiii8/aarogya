@@ -35,8 +35,8 @@ export const BottomNavigation: React.FC<BottomNavigationProps> = ({
       className="fixed bottom-3 left-3 right-3 z-40 pointer-events-none pb-[env(safe-area-inset-bottom)]"
     >
       <div className="max-w-md mx-auto relative pointer-events-auto h-[68px]">
-        {/* Translucent Liquid Glass Floating Bar */}
-        <div className="absolute inset-x-0 bottom-0 h-[62px] rounded-[28px] liquid-glass-elevated overflow-hidden">
+        {/* Translucent Liquid Glass Floating Bar (warm frosted Pearl/Champagne) */}
+        <div className="absolute inset-x-0 bottom-0 h-[62px] rounded-[28px] bg-[#F7F5EF]/92 backdrop-blur-xl border border-white/85 shadow-[0_12px_36px_rgba(14,73,55,0.16),inset_0_1.5px_2px_rgba(255,255,255,0.95)] overflow-hidden">
           {/* Coordinated Concave U-Shaped Notch */}
           <div
             aria-hidden="true"

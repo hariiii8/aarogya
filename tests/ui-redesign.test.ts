@@ -8,13 +8,19 @@ test('BottomNavigation implements coordinated U-notch, floating emerald circle, 
     path.resolve(process.cwd(), 'src', 'components', 'BottomNavigation.tsx'),
     'utf8'
   );
-  assert.ok(nav.includes('liquid-glass-elevated'));
+  assert.ok(nav.includes('bg-[#F7F5EF]/92'));
   assert.ok(nav.includes('bg-[#0E4937]'));
   assert.ok(nav.includes('calc(${activeIndex * 20}% + 10% - 32px)'));
   assert.ok(nav.includes('calc(${activeIndex * 20}% + 10% - 24px)'));
   assert.ok(nav.includes('-translate-y-[26px]'));
   assert.ok(nav.includes('motion-reduce:transition-none'));
   assert.ok(nav.includes('env(safe-area-inset-bottom)'));
+
+  const header = fs.readFileSync(
+    path.resolve(process.cwd(), 'src', 'components', 'AndroidSystemBar.tsx'),
+    'utf8'
+  );
+  assert.ok(header.includes('fixed top-0 left-0 right-0'));
 });
 
 test('My Cows and CowDetailView use Liquid Glass and circular portrait', () => {

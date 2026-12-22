@@ -36,7 +36,7 @@ export const AndroidSystemBar: React.FC<AndroidSystemBarProps> = ({
   return (
     <header
       id="app-top-navigation-bar"
-      className="sticky top-0 z-40 w-full overflow-hidden border-b border-[#044e42]/15 shadow-sm bg-white relative"
+      className="fixed top-0 left-0 right-0 z-40 w-full overflow-hidden border-b border-white/75 shadow-[0_6px_24px_rgba(14,73,55,0.08)] bg-[#F7F5EF]/90 backdrop-blur-xl pt-[env(safe-area-inset-top)]"
     >
       {/* Serene, icon-friendly panoramic dairy-farm background with gentle rolling pasture, trees, and morning daylight */}
       <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">

@@ -432,7 +432,7 @@ export default function App() {
   return (
     <div
       id="app-root"
-      className="w-full min-h-screen bg-gradient-to-br from-[#F7F5EF] via-[#E4EBDD]/55 to-[#E8DCC5]/45 flex flex-col text-[#0E4937] font-['DM_Sans','Noto_Sans',sans-serif] selection:bg-[#CFE4DF] overflow-x-hidden"
+      className="w-full min-h-screen bg-gradient-to-br from-[#F7F5EF] via-[#F7F5EF] to-[#E8DCC5]/40 flex flex-col text-[#0E4937] font-['DM_Sans','Noto_Sans',sans-serif] text-[15px] sm:text-base selection:bg-[#CFE4DF] overflow-x-hidden pt-[68px] sm:pt-[82px]"
     >
       {/* App Top Navigation Bar with Logo, Name, and Common Language Change */}
       <AndroidStatusBar
