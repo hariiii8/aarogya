@@ -558,92 +558,14 @@ export const Screen4MyCows: React.FC<Screen4MyCowsProps> = ({
                     </div>
                   </div>
 
-                  {/* RFID Tag Chip & Rumination Metric Pill */}
-                  <div className="flex flex-wrap items-center gap-1.5 mb-1.5">
-                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-950 border border-emerald-300 shadow-2xs">
-                      <Radio className="w-3 h-3 text-emerald-700 shrink-0" />
-                      <span className="text-[10px] sm:text-[11px] font-mono font-bold tracking-tight text-emerald-950">
-                        RFID: {cowRfid}
-                      </span>
-                    </span>
-
-                    <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-mono font-bold shadow-2xs border ${
-                      cow.ruminationMinutes < 400
-                        ? 'bg-amber-50 text-amber-900 border-amber-300'
-                        : 'bg-indigo-50 text-indigo-900 border-indigo-200'
-                    }`}>
-                      <Activity className="w-3 h-3 text-indigo-600 shrink-0" />
-                      <span>Rumination: {cow.ruminationMinutes} min</span>
-                    </span>
-                  </div>
-
-                  {/* Breed, Stall & Lactation Stage (Day 142 removed) */}
+                  {/* Breed, Stall & Lactation Stage */}
                   <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-xs text-slate-600 font-medium">
-                    <span className="text-slate-700 font-medium truncate text-[11px] sm:text-xs">
+                    <span className="text-slate-700 font-medium truncate text-xs sm:text-sm">
                       {cow.breed} • {cleanLactation}
                     </span>
-                    <span className="text-slate-700 font-semibold font-mono text-[11px] sm:text-xs shrink-0">
+                    <span className="text-slate-700 font-semibold font-mono text-xs sm:text-sm shrink-0">
                       Stall {cow.stall}
                     </span>
-                  </div>
-                </div>
-              </div>
-
-              {/* 4 Telemetry Stat Badges Row with Dedicated Rumination */}
-              <div className="grid grid-cols-4 gap-1 sm:gap-1.5 pt-0.5">
-                {/* SCC */}
-                <div className="bg-slate-50/80 rounded-xl p-1.5 sm:p-2 border border-slate-200/80 text-center min-w-0">
-                  <div className="text-[9px] sm:text-[10px] text-slate-500 font-semibold flex items-center justify-center gap-0.5 truncate">
-                    <Droplets className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-sky-600 shrink-0" />
-                    <span className="truncate">SCC</span>
-                  </div>
-                  <div className="text-[11px] sm:text-xs font-bold text-slate-900 font-mono mt-0.5">
-                    {cow.scc}k
-                  </div>
-                  <div className={`text-[8.5px] sm:text-[9px] font-bold truncate ${isHigh ? 'text-rose-600' : 'text-emerald-700'}`}>
-                    {isHigh ? '+38%' : 'Normal'}
-                  </div>
-                </div>
-
-                {/* Milk Temp */}
-                <div className="bg-slate-50/80 rounded-xl p-1.5 sm:p-2 border border-slate-200/80 text-center min-w-0">
-                  <div className="text-[9px] sm:text-[10px] text-slate-500 font-semibold flex items-center justify-center gap-0.5 truncate">
-                    <Thermometer className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-amber-600 shrink-0" />
-                    <span className="truncate">Temp</span>
-                  </div>
-                  <div className="text-[11px] sm:text-xs font-bold text-slate-900 font-mono mt-0.5">
-                    {cow.temperature}°C
-                  </div>
-                  <div className={`text-[8.5px] sm:text-[9px] font-bold truncate ${cow.temperature > 39.5 ? 'text-rose-600' : 'text-emerald-700'}`}>
-                    {cow.temperature > 39.5 ? 'Elevated' : 'Normal'}
-                  </div>
-                </div>
-
-                {/* Rumination - Dedicated Core Metric */}
-                <div className="bg-slate-50/80 rounded-xl p-1.5 sm:p-2 border border-slate-200/80 text-center min-w-0">
-                  <div className="text-[9px] sm:text-[10px] text-slate-500 font-semibold flex items-center justify-center gap-0.5 truncate">
-                    <Activity className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-indigo-600 shrink-0" />
-                    <span className="truncate">Rumination</span>
-                  </div>
-                  <div className="text-[11px] sm:text-xs font-bold text-slate-900 font-mono mt-0.5">
-                    {cow.ruminationMinutes}m
-                  </div>
-                  <div className={`text-[8.5px] sm:text-[9px] font-bold truncate ${cow.ruminationMinutes < 400 ? 'text-amber-700' : 'text-emerald-700'}`}>
-                    {cow.ruminationMinutes < 400 ? 'Low' : 'Normal'}
-                  </div>
-                </div>
-
-                {/* Milk Yield */}
-                <div className="bg-slate-50/80 rounded-xl p-1.5 sm:p-2 border border-slate-200/80 text-center min-w-0">
-                  <div className="text-[9px] sm:text-[10px] text-slate-500 font-semibold flex items-center justify-center gap-0.5 truncate">
-                    <TrendingUp className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-emerald-600 shrink-0" />
-                    <span className="truncate">Milk</span>
-                  </div>
-                  <div className="text-[11px] sm:text-xs font-bold text-slate-900 font-mono mt-0.5">
-                    {cow.milkYield}L
-                  </div>
-                  <div className={`text-[8.5px] sm:text-[9px] font-bold truncate ${isHigh ? 'text-rose-600' : 'text-emerald-700'}`}>
-                    {isHigh ? '▼ Drop' : 'Stable'}
                   </div>
                 </div>
               </div>

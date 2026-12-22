@@ -37,5 +37,6 @@ test('My Cows and CowDetailView use Liquid Glass and circular portrait', () => {
   assert.ok(myCows.includes('getBoundingClientRect'));
   assert.ok(myCows.includes('aria-modal="true"'));
   assert.ok(myCows.includes("e.key === 'Escape'"));
+  assert.ok(!myCows.includes('4 Telemetry Stat Badges Row'), 'Default My Cows row must not display sensor telemetry grid');
   assert.ok(cowDetail.includes('rounded-full'));
 });
