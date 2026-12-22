@@ -77,7 +77,7 @@ export const FutureHealthPanel: React.FC<{ cowId: string }> = ({ cowId }) => {
   return (
     <section
       aria-label="Future Health Outlook"
-      className="bg-white border border-emerald-900/12 rounded-2xl p-4 space-y-3"
+      className="liquid-glass-elevated rounded-3xl p-4 sm:p-5 space-y-3.5 liquid-morph"
     >
       <div className="flex items-center justify-between gap-2 flex-wrap">
         <div className="flex items-center gap-2">
@@ -105,7 +105,7 @@ export const FutureHealthPanel: React.FC<{ cowId: string }> = ({ cowId }) => {
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
         {data.trends.map((t) => (
-          <div key={t.metric} className="border border-slate-200 rounded-xl p-2.5 text-xs space-y-1">
+          <div key={t.metric} className="liquid-glass-aqua rounded-2xl p-3 text-xs space-y-1 liquid-morph">
             <div className="font-bold text-[#18352F] flex items-center justify-between">
               <span>{t.label}</span>
               {t.direction === 'INCREASING' && <TrendingUp className="w-3.5 h-3.5 text-amber-600" />}
