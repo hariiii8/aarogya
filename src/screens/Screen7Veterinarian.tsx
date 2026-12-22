@@ -172,15 +172,15 @@ export const Screen7Veterinarian: React.FC<Screen7VeterinarianProps> = ({
   return (
     <div id="screen-7-veterinarian" className="space-y-3.5 pb-24">
       {/* 3 Sub-tabs: 1. Vet, 2. Nearby Map, 3. Ask AI */}
-      <div className="bg-white p-1 rounded-2xl border border-slate-200 shadow-2xs grid grid-cols-3 gap-1">
+      <div className="liquid-glass p-1.5 rounded-2xl grid grid-cols-3 gap-1">
         <button
           id="vet-subtab-vet"
           type="button"
           onClick={() => setActiveSub('vet')}
           className={`py-2 px-2 text-xs font-semibold rounded-xl transition-all flex items-center justify-center gap-1.5 cursor-pointer font-sans ${
             activeSub === 'vet'
-              ? 'bg-emerald-800 text-white shadow-xs'
-              : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+              ? 'bg-[#0E4937] text-white shadow-xs'
+              : 'text-[#0E4937]/75 hover:text-[#0E4937] hover:bg-white/60'
           }`}
         >
           <Stethoscope className="w-4 h-4" />
