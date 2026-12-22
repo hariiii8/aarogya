@@ -26,4 +26,8 @@ test('PWA manifest, service worker, and install banner are configured safely', (
   const banner = fs.readFileSync(path.join(root, 'src', 'components', 'PwaInstallBanner.tsx'), 'utf8');
   assert.ok(banner.includes('beforeinstallprompt'));
   assert.ok(banner.includes('Add to Home Screen'));
+  assert.ok(banner.includes("Your herd's health, always within reach."));
+  assert.ok(banner.includes('Install App'));
+  assert.ok(banner.includes('Maybe Later'));
+  assert.ok(banner.includes('localStorage.setItem'));
 });
