@@ -272,16 +272,21 @@ export const Screen6Herd: React.FC<Screen6HerdProps> = ({
     <div id="screen-6-herd" className="space-y-3.5 pb-24">
       <LiveHerdBanner dataMode={dataMode} onDataModeChange={onDataModeChange} />
       {dataMode === 'live' ? (
-        <section className="bg-white border border-[#E2E8E4] rounded-xl p-5 space-y-2">
-          <h2 className="text-sm font-bold text-[#0F1F16]">Live Herd Analytics (Neon PostgreSQL)</h2>
-          <p className="text-xs text-[#4A5D52]">
-            Insufficient longitudinal sensor history in Neon PostgreSQL to compute 7-day herd trends. Simulated demo charts are hidden in LIVE mode. Ingest daily cow sensor readings via <code>POST /api/sensor/ingest</code> or click <strong>Switch to Demo</strong> above to preview sample analytics.
-          </p>
+        <section className="liquid-glass-elevated rounded-3xl p-5 sm:p-6 space-y-3 liquid-morph">
+          <div className="space-y-1">
+            <h2 className="text-lg sm:text-xl font-bold text-[#0E4937]">Herd Health</h2>
+            <p className="text-xs sm:text-sm text-[#0E4937]/75">
+              See how your herd is doing overall and which cows may need attention.
+            </p>
+          </div>
+          <div className="liquid-glass-aqua rounded-2xl p-4 text-xs sm:text-sm text-[#0E4937] leading-relaxed">
+            Not enough past cow readings yet to show 7-day herd trends. Once your monitoring device sends daily readings, your herd health overview will appear here. You can also click <strong>Switch to Demo</strong> above to preview sample herd analytics.
+          </div>
         </section>
       ) : (
         <>
-      {/* 3 Section Tab Selector (Numbers tab removed per user request) */}
-      <div className="bg-white p-1 rounded-2xl border border-slate-200 shadow-2xs grid grid-cols-3 gap-1">
+      {/* 3 Section Tab Selector (Liquid Glass) */}
+      <div className="liquid-glass p-1.5 rounded-2xl grid grid-cols-3 gap-1">
         {subSections.map((sub) => {
           const Icon = sub.icon;
           const isActive = activeSub === sub.id;
@@ -293,8 +298,8 @@ export const Screen6Herd: React.FC<Screen6HerdProps> = ({
               onClick={() => setActiveSub(sub.id)}
               className={`py-2 px-1 text-xs font-semibold rounded-xl transition-all flex flex-col items-center gap-1 cursor-pointer font-sans ${
                 isActive
-                  ? 'bg-emerald-800 text-white shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+                  ? 'bg-[#0E4937] text-white shadow-xs'
+                  : 'text-[#0E4937]/75 hover:text-[#0E4937] hover:bg-white/60'
               }`}
             >
               <Icon className="w-4 h-4" />
