@@ -452,7 +452,7 @@ export const Screen3Home: React.FC<Screen3HomeProps> = ({
             <div className="grid grid-cols-2 gap-3 pt-1">
               <button
                 type="button"
-                onClick={() => onNavigateTab('my_cows')}
+                onClick={() => onOpenNotifications()}
                 className="rounded-2xl p-4 text-left bg-[#0E4937] text-white shadow-md hover:bg-[#006B50] transition-all cursor-pointer space-y-1"
               >
                 <span className="text-sm font-bold block">My Cows</span>
@@ -460,7 +460,7 @@ export const Screen3Home: React.FC<Screen3HomeProps> = ({
               </button>
               <button
                 type="button"
-                onClick={() => onNavigateTab('herd')}
+                onClick={() => onOpenAskAi()}
                 className="liquid-glass-aqua rounded-2xl p-4 text-left text-[#0E4937] hover:shadow-md transition-all cursor-pointer space-y-1"
               >
                 <span className="text-sm font-bold block">Herd Analytics</span>
@@ -468,7 +468,7 @@ export const Screen3Home: React.FC<Screen3HomeProps> = ({
               </button>
               <button
                 type="button"
-                onClick={() => onNavigateTab('veterinarian')}
+                onClick={() => onOpenAskAi()}
                 className="liquid-glass-aqua rounded-2xl p-4 text-left text-[#0E4937] hover:shadow-md transition-all cursor-pointer space-y-1"
               >
                 <span className="text-sm font-bold block">Vet Assistance</span>
@@ -476,7 +476,7 @@ export const Screen3Home: React.FC<Screen3HomeProps> = ({
               </button>
               <button
                 type="button"
-                onClick={() => onNavigateTab('profile')}
+                onClick={() => onOpenSetupWizard?.()}
                 className="liquid-glass-aqua rounded-2xl p-4 text-left text-[#0E4937] hover:shadow-md transition-all cursor-pointer space-y-1"
               >
                 <span className="text-sm font-bold block">Farm &amp; Profile</span>
