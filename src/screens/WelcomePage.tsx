@@ -425,7 +425,9 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
       <footer className="bg-[#18352F] text-emerald-100 py-10 mt-auto">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <BrandLogo variant="icon" theme="dark" size="sm" alt="AAROGYA" />
+            <div className="w-8 h-8 rounded-xl bg-white/95 p-1 flex items-center justify-center shrink-0">
+              <BrandLogo variant="icon" theme="light" size="sm" alt="AAROGYA" className="w-full h-full" />
+            </div>
             <div>
               <p className="text-sm font-bold text-white">AAROGYA</p>
               <p className="text-xs text-emerald-200/80">{c.footerDesc}</p>

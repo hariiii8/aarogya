@@ -172,7 +172,7 @@ export const Screen1Login: React.FC<Screen1LoginProps> = ({
       </div>
 
       {/* Main Authentication Card */}
-      <main className="bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 shadow-sm">
+      <section className="bg-white border border-slate-200 rounded-3xl p-5 sm:p-6 shadow-sm">
         {/* Toggle between Login and Sign-Up */}
         <div className="flex bg-slate-100 p-1 rounded-2xl mb-5">
           <button
@@ -490,7 +490,7 @@ export const Screen1Login: React.FC<Screen1LoginProps> = ({
             </form>
           </div>
         )}
-      </main>
+      </section>
 
       {/* Footer Branding Info */}
       <footer className="py-3 text-center text-[11px] text-slate-500 font-medium">
