@@ -37,12 +37,12 @@ export const LiveWarningsPanel: React.FC = () => {
   return (
     <section
       aria-label="Monitoring Warnings"
-      className="bg-white border border-[#E2E8E4] rounded-xl p-4 space-y-3"
+      className="liquid-glass-elevated rounded-3xl p-4 sm:p-5 space-y-3.5 liquid-morph"
     >
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <Bell className="w-4 h-4 text-[#1B5E3A]" />
-          <h3 className="text-sm font-bold text-[#0F1F16]">Monitoring Warnings ({alerts.length})</h3>
+          <h3 className="text-sm font-bold text-[#0F1F16]">Health Alerts ({alerts.length})</h3>
         </div>
         <div className="flex items-center gap-1.5">
           <button
@@ -58,9 +58,9 @@ export const LiveWarningsPanel: React.FC = () => {
               setEvaluating(false);
               await load();
             }}
-            className="px-2 py-1 rounded-lg bg-[#1B5E3A] text-white text-[11px] font-semibold disabled:opacity-50"
+            className="px-2 py-1 rounded-lg bg-[#0E4937] text-white text-[11px] font-semibold disabled:opacity-50"
           >
-            {evaluating ? 'Evaluating...' : 'Evaluate Now'}
+            {evaluating ? 'Checking...' : 'Check Now'}
           </button>
           <button
             type="button"
@@ -118,7 +118,7 @@ export const LiveWarningsPanel: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => handleAction(a.id, 'resolve')}
-                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#1B5E3A] text-white text-[11px] font-semibold"
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#0E4937] text-white text-[11px] font-semibold"
                   >
                     <Check className="w-3 h-3" /> Mark as Done
                   </button>
