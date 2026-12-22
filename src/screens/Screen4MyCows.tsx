@@ -469,12 +469,12 @@ export const Screen4MyCows: React.FC<Screen4MyCowsProps> = ({
               key={cow.id}
               id={`cow-card-item-${cow.id}`}
               onClick={() => onSelectCow(cow.id)}
-              className={`group bg-white rounded-3xl p-3.5 sm:p-5 border transition-all cursor-pointer hover:shadow-md relative overflow-hidden space-y-3 ${
+              className={`group liquid-glass-elevated liquid-morph rounded-3xl p-3.5 sm:p-5 transition-all cursor-pointer hover:shadow-md relative overflow-hidden space-y-3 ${
                 isHigh
-                  ? 'border-2 border-rose-300 shadow-xs bg-gradient-to-br from-white via-white to-rose-50/30'
+                  ? 'border-2 border-rose-300/80'
                   : isModerate
-                  ? 'border border-[#B8BEA9] bg-gradient-to-br from-white via-white to-[#F9FAF6]'
-                  : 'border border-slate-200/90 hover:border-emerald-300'
+                  ? 'border border-[#C8A76B]/60'
+                  : 'border border-white/70 hover:border-[#0E4937]/30'
               }`}
             >
               {/* Top indicator bar for risk categorization */}
