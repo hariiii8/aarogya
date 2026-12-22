@@ -28,5 +28,8 @@ test('My Cows and CowDetailView use Liquid Glass and circular portrait', () => {
   );
   assert.ok(myCows.includes('liquid-glass-elevated'));
   assert.ok(myCows.includes('liquid-morph'));
+  assert.ok(myCows.includes('getBoundingClientRect'));
+  assert.ok(myCows.includes('aria-modal="true"'));
+  assert.ok(myCows.includes("e.key === 'Escape'"));
   assert.ok(cowDetail.includes('rounded-full'));
 });

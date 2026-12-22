@@ -52,6 +52,24 @@ export const Screen4MyCows: React.FC<Screen4MyCowsProps> = ({
   const t = TRANSLATIONS[currentLang];
 
   const [searchQuery, setSearchQuery] = useState('');
+  const [morphCow, setMorphCow] = useState<{ cow: any; originX: number; originY: number; expanded: boolean } | null>(null);
+
+  React.useEffect(() => {
+    if (!morphCow) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMorphCow((m) => (m ? { ...m, expanded: false } : null));
+        setTimeout(() => setMorphCow(null), 260);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [Boolean(morphCow)]);
   const [activeFilter, setActiveFilter] = useState<FilterOption>('All');
   const [activeSort, setActiveSort] = useState<SortOption>('risk-desc');
   const [isAddCowOpen, setIsAddCowOpen] = useState(false);
@@ -487,7 +505,21 @@ export const Screen4MyCows: React.FC<Screen4MyCowsProps> = ({
 
               {/* Main Info Row with Cow photo, Ear Tag ID, Name, RFID chip and Risk */}
               <div className="flex items-start gap-2.5 sm:gap-3.5">
-                <div className="relative shrink-0">
+                <button
+                  type="button"
+                  aria-label={`Expand ${cow.name} health summary`}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    const rect = e.currentTarget.getBoundingClientRect();
+                    const dx = rect.left + rect.width / 2 - window.innerWidth / 2;
+                    const dy = rect.top + rect.height / 2 - window.innerHeight / 2;
+                    setMorphCow({ cow, originX: dx, originY: dy, expanded: false });
+                    requestAnimationFrame(() => {
+                      setMorphCow((m) => (m ? { ...m, expanded: true } : null));
+                    });
+                  }}
+                  className="relative shrink-0 rounded-full cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#0E4937]"
+                >
                   <img
                     src={cow.photoUrl || fallbackCowImg}
                     alt={cow.name}
@@ -495,12 +527,14 @@ export const Screen4MyCows: React.FC<Screen4MyCowsProps> = ({
                       const img = e.currentTarget;
                       if (img.src !== fallbackCowImg) img.src = fallbackCowImg;
                     }}
-                    className="w-14 h-14 sm:w-18 sm:h-18 rounded-2xl object-cover border border-slate-200 shadow-2xs bg-slate-100"
+                    className={`w-14 h-14 sm:w-18 sm:h-18 rounded-full object-cover bg-slate-100 ring-2 ${
+                      isHigh ? 'ring-rose-500' : isModerate ? 'ring-[#C8A76B]' : 'ring-[#0E4937]/40'
+                    }`}
                   />
                   {isHigh && (
-                    <span className="absolute -top-1 -right-1 w-3.5 h-3.5 bg-rose-600 rounded-full ring-2 ring-white animate-pulse" />
+                    <span className="absolute -top-0.5 -right-0.5 w-3.5 h-3.5 bg-rose-600 rounded-full ring-2 ring-white animate-pulse" />
                   )}
-                </div>
+                </button>
 
                 <div className="flex-1 min-w-0">
                   {/* Cow Name, ID & Risk Badge */}
@@ -843,6 +877,83 @@ export const Screen4MyCows: React.FC<Screen4MyCowsProps> = ({
         </div>
       )}
         </>
+      )}
+      {/* Signature Portrait-to-Card Liquid Morph Overlay */}
+      {morphCow && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${morphCow.cow.name} quick health summary`}
+          onClick={() => {
+            setMorphCow((m) => (m ? { ...m, expanded: false } : null));
+            setTimeout(() => setMorphCow(null), 260);
+          }}
+          className={`fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0E4937]/25 backdrop-blur-sm transition-opacity duration-300 motion-reduce:transition-none ${
+            morphCow.expanded ? 'opacity-100' : 'opacity-0'
+          }`}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              transform: morphCow.expanded
+                ? 'translate3d(0, 0, 0) scale(1)'
+                : `translate3d(${morphCow.originX}px, ${morphCow.originY}px, 0) scale(0.28)`,
+            }}
+            className="w-full max-w-md liquid-glass-elevated rounded-3xl p-5 space-y-4 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+          >
+            <div className="flex items-center gap-3.5">
+              <img
+                src={morphCow.cow.photoUrl || fallbackCowImg}
+                alt={morphCow.cow.name}
+                className="w-16 h-16 rounded-full object-cover ring-2 ring-[#0E4937]/40 shrink-0"
+              />
+              <div className="min-w-0 flex-1">
+                <h3 className="text-lg font-bold text-[#0E4937] truncate">{morphCow.cow.name}</h3>
+                <p className="text-xs font-mono text-slate-600">{morphCow.cow.id} · {morphCow.cow.breed}</p>
+              </div>
+              <RiskBadge risk={morphCow.cow.riskLevel} percentage={morphCow.cow.riskPercentage} size="sm" />
+            </div>
+
+            <div className="grid grid-cols-3 gap-2 text-xs">
+              <div className="liquid-glass-aqua rounded-xl p-2.5">
+                <span className="text-slate-600 block text-[10px]">Temp</span>
+                <span className="font-bold text-[#0E4937]">{morphCow.cow.temperature ?? 'N/A'}°C</span>
+              </div>
+              <div className="liquid-glass-aqua rounded-xl p-2.5">
+                <span className="text-slate-600 block text-[10px]">SCC</span>
+                <span className="font-bold text-[#0E4937]">{morphCow.cow.scc ?? 'N/A'}k</span>
+              </div>
+              <div className="liquid-glass-aqua rounded-xl p-2.5">
+                <span className="text-slate-600 block text-[10px]">Milk Yield</span>
+                <span className="font-bold text-[#0E4937]">{morphCow.cow.milkYield ?? 'N/A'} L</span>
+              </div>
+            </div>
+
+            <div className="flex items-center justify-end gap-2 pt-1">
+              <button
+                type="button"
+                onClick={() => {
+                  setMorphCow((m) => (m ? { ...m, expanded: false } : null));
+                  setTimeout(() => setMorphCow(null), 260);
+                }}
+                className="px-4 py-2 rounded-xl text-xs font-bold text-[#0E4937] hover:bg-white/60 cursor-pointer"
+              >
+                Close
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  const id = morphCow.cow.id;
+                  setMorphCow(null);
+                  onSelectCow(id);
+                }}
+                className="px-4 py-2 rounded-xl bg-[#0E4937] text-white text-xs font-bold cursor-pointer"
+              >
+                Open Full Health
+              </button>
+            </div>
+          </div>
+        </div>
       )}
     </div>
   );
