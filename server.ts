@@ -33,6 +33,7 @@ import {
   updateHealthEventInNeon,
   updateMonitoringAlertStatusInNeon,
 } from './api/_db/queries';
+import { checkDbHealth } from './api/_db/neon';
 import { listModelVersionsFromNeon, runInferenceForCow, runSupervisedTrainingGate } from './api/_ml/pipeline';
 import { analyzeCowHealthTrend, evaluateMonitoringWarnings } from './api/_monitoring/engine';
 
@@ -280,8 +281,20 @@ CRITICAL DOMAIN RULES:
   });
 
   // Health check endpoint
-  app.get('/api/health', (_req, res) => {
-    res.json({ status: 'ok', app: 'AAROGYA Bovine Health', timestamp: new Date().toISOString() });
+  app.get('/api/health', async (_req, res) => {
+    const db = await checkDbHealth();
+    const healthy = db.connected;
+    res.status(healthy ? 200 : 503).json({
+      status: healthy ? 'ok' : 'degraded',
+      api: 'ok',
+      app: 'AAROGYA Bovine Health',
+      database: {
+        connected: db.connected,
+        available: db.connected,
+        ...(db.error ? { error: db.error } : {}),
+      },
+      timestamp: new Date().toISOString(),
+    });
   });
 
   // Sensor Trust Validation & Risk Gate endpoint
@@ -527,7 +540,7 @@ CRITICAL DOMAIN RULES:
     }
   });
 
-  app.get('/api/_ml/dataset-readiness', async (_req, res) => {
+  app.get('/api/ml/dataset-readiness', async (_req, res) => {
     try {
       const data = await extractNeonDatasetReadiness();
       res.json(data);
@@ -586,7 +599,7 @@ CRITICAL DOMAIN RULES:
     }
   });
 
-  app.post('/api/_monitoring/evaluate', async (_req, res) => {
+  app.post('/api/monitoring/evaluate', async (_req, res) => {
     try {
       const cowsRes = await listCowsFromNeon();
       if (cowsRes.source !== 'neon') {
@@ -615,7 +628,7 @@ CRITICAL DOMAIN RULES:
     }
   });
 
-  app.get('/api/_monitoring/alerts', async (req, res) => {
+  app.get('/api/monitoring/alerts', async (req, res) => {
     try {
       const status = req.query?.status ? String(req.query.status) : undefined;
       const data = await listMonitoringAlertsFromNeon(status);
@@ -625,7 +638,7 @@ CRITICAL DOMAIN RULES:
     }
   });
 
-  app.patch('/api/_monitoring/alerts/:alertId/acknowledge', async (req, res) => {
+  app.patch('/api/monitoring/alerts/:alertId/acknowledge', async (req, res) => {
     try {
       const alert = await updateMonitoringAlertStatusInNeon(req.params.alertId, 'ACKNOWLEDGED');
       if (!alert) return res.status(404).json({ error: 'Alert not found' });
@@ -635,7 +648,7 @@ CRITICAL DOMAIN RULES:
     }
   });
 
-  app.patch('/api/_monitoring/alerts/:alertId/resolve', async (req, res) => {
+  app.patch('/api/monitoring/alerts/:alertId/resolve', async (req, res) => {
     try {
       const alert = await updateMonitoringAlertStatusInNeon(req.params.alertId, 'RESOLVED');
       if (!alert) return res.status(404).json({ error: 'Alert not found' });
@@ -645,7 +658,7 @@ CRITICAL DOMAIN RULES:
     }
   });
 
-  app.post('/api/_ml/train', async (_req, res) => {
+  app.post('/api/ml/train', async (_req, res) => {
     try {
       const gate = await runSupervisedTrainingGate();
       res.status(gate.trained ? 200 : 422).json(gate);
@@ -654,7 +667,7 @@ CRITICAL DOMAIN RULES:
     }
   });
 
-  app.get('/api/_ml/models', async (_req, res) => {
+  app.get('/api/ml/models', async (_req, res) => {
     try {
       const data = await listModelVersionsFromNeon();
       res.json(data);
@@ -663,7 +676,7 @@ CRITICAL DOMAIN RULES:
     }
   });
 
-  app.post('/api/_ml/predict', async (req, res) => {
+  app.post('/api/ml/predict', async (req, res) => {
     try {
       const cowCode = String(req.body?.cowCode || req.body?.cowId || '');
       if (!cowCode) return res.status(400).json({ available: false, error: 'cowCode is required' });
