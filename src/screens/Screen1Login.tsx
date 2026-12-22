@@ -11,6 +11,7 @@ import {
   UserPlus
 } from 'lucide-react';
 import React, { useState } from 'react';
+import { BrandLogo } from '../components/BrandLogo';
 import dairyCowHeroImg from '../assets/images/beautiful_dairy_cows_1790002222392.jpg';
 import { FARMER_PROFILE, TRANSLATIONS } from '../data/mockData';
 import { LanguageCode } from '../types';
@@ -33,18 +34,18 @@ export const Screen1Login: React.FC<Screen1LoginProps> = ({
   const [authMode, setAuthMode] = useState<'login' | 'signup'>('login');
 
   // Login form state
-  const [mobileNumber, setMobileNumber] = useState('9443287610');
-  const [loginPassword, setLoginPassword] = useState('dairy@2026');
+  const [mobileNumber, setMobileNumber] = useState('');
+  const [loginPassword, setLoginPassword] = useState('');
   const [showLoginPassword, setShowLoginPassword] = useState(false);
   const [agreeTermsLogin, setAgreeTermsLogin] = useState(true);
   const [useOtpLogin, setUseOtpLogin] = useState(false);
-  const [otp, setOtp] = useState('8492');
+  const [otp, setOtp] = useState('');
   const [otpSent, setOtpSent] = useState(false);
 
   // Sign Up form state
   const [signUpData, setSignUpData] = useState({
-    farmerName: FARMER_PROFILE.name || 'Murugan Natarajan',
-    phoneNumber: '9443287610',
+    farmerName: '',
+    phoneNumber: '',
     password: '',
     confirmPassword: '',
   });
@@ -134,7 +135,12 @@ export const Screen1Login: React.FC<Screen1LoginProps> = ({
         <div className="absolute -bottom-10 left-1/3 w-80 h-80 bg-teal-50/60 rounded-full blur-3xl" />
       </div>
 
-      {/* Screen Hero Banner (AAROGYA logo handled exclusively by Top Module) */}
+      {/* Brand Header */}
+      <div className="mb-3 flex items-center justify-center">
+        <BrandLogo variant="horizontal" theme="light" size="lg" alt="AAROGYA – Bovine Health & Mastitis Guard" />
+      </div>
+
+      {/* Screen Hero Banner */}
       <div className="mb-4">
         {/* Wide rounded hero image/card with rich, beautiful dairy cow visual */}
         <div className="relative rounded-3xl border border-emerald-900/15 shadow-md overflow-hidden min-h-[175px] sm:min-h-[195px] flex items-end sm:items-center">
@@ -249,7 +255,7 @@ export const Screen1Login: React.FC<Screen1LoginProps> = ({
                     required
                     value={loginPassword}
                     onChange={(e) => setLoginPassword(e.target.value)}
-                    placeholder="PASSWORD"
+                    placeholder="Enter your password"
                     className="w-full pl-10 pr-10 py-3 text-sm bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-emerald-700 font-mono text-slate-900 placeholder:text-slate-400 placeholder:font-mono placeholder:tracking-wider placeholder:text-xs"
                   />
                   <button
@@ -356,7 +362,7 @@ export const Screen1Login: React.FC<Screen1LoginProps> = ({
                     required
                     value={signUpData.farmerName}
                     onChange={(e) => setSignUpData({ ...signUpData, farmerName: e.target.value })}
-                    placeholder="Enter full name"
+                    placeholder="Enter your full name"
                     className="w-full pl-9 pr-3 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-emerald-700 font-medium text-slate-900"
                   />
                 </div>
@@ -365,7 +371,7 @@ export const Screen1Login: React.FC<Screen1LoginProps> = ({
               {/* Phone */}
               <div>
                 <label htmlFor="signup-phone-number" className="block text-xs font-bold text-slate-700 mb-1">
-                  phone
+                  Phone Number
                 </label>
                 <div className="relative">
                   <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500 font-mono font-bold text-xs">
@@ -378,7 +384,7 @@ export const Screen1Login: React.FC<Screen1LoginProps> = ({
                     required
                     value={signUpData.phoneNumber}
                     onChange={(e) => setSignUpData({ ...signUpData, phoneNumber: e.target.value })}
-                    placeholder="94432 87610"
+                    placeholder="Enter your phone number"
                     className="w-full pl-14 pr-3 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-emerald-700 font-mono font-bold text-slate-900"
                   />
                 </div>
@@ -387,7 +393,7 @@ export const Screen1Login: React.FC<Screen1LoginProps> = ({
               {/* Set Password */}
               <div>
                 <label htmlFor="signup-password" className="block text-xs font-bold text-slate-700 mb-1">
-                  set password
+                  Set Password
                 </label>
                 <div className="relative">
                   <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
@@ -399,7 +405,7 @@ export const Screen1Login: React.FC<Screen1LoginProps> = ({
                     required
                     value={signUpData.password}
                     onChange={(e) => setSignUpData({ ...signUpData, password: e.target.value })}
-                    placeholder="••••••••"
+                    placeholder="Enter your password"
                     className="w-full pl-9 pr-10 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-emerald-700 font-mono text-slate-900"
                   />
                   <button
@@ -415,7 +421,7 @@ export const Screen1Login: React.FC<Screen1LoginProps> = ({
               {/* Confirm Password */}
               <div>
                 <label htmlFor="signup-confirm-password" className="block text-xs font-bold text-slate-700 mb-1">
-                  confirm password
+                  Confirm Password
                 </label>
                 <div className="relative">
                   <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
@@ -427,7 +433,7 @@ export const Screen1Login: React.FC<Screen1LoginProps> = ({
                     required
                     value={signUpData.confirmPassword}
                     onChange={(e) => setSignUpData({ ...signUpData, confirmPassword: e.target.value })}
-                    placeholder="••••••••"
+                    placeholder="Confirm your password"
                     className="w-full pl-9 pr-10 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-emerald-700 font-mono text-slate-900"
                   />
                   <button

@@ -554,7 +554,7 @@ export const Screen2SetupWizard: React.FC<Screen2SetupWizardProps> = ({
                       required
                       value={farmerName}
                       onChange={(e) => setFarmerName(e.target.value)}
-                      placeholder="e.g. Murugan Natarajan"
+                      placeholder="Enter your full name"
                       className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-700 font-medium text-slate-900"
                     />
                   </div>

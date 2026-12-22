@@ -1,5 +1,6 @@
-import { Activity, Globe, ShieldCheck } from 'lucide-react';
+import { Globe, ShieldCheck } from 'lucide-react';
 import React from 'react';
+import { BrandLogo } from './BrandLogo';
 import panoramicBg from '../assets/images/icon_friendly_dairy_header.jpg';
 import { TRANSLATIONS } from '../data/mockData';
 import { LanguageCode } from '../types';
@@ -53,12 +54,12 @@ export const AndroidSystemBar: React.FC<AndroidSystemBarProps> = ({
       <div className="relative z-10 max-w-5xl mx-auto px-3 sm:px-6 py-2.5 sm:py-3.5 flex items-center justify-between gap-2 sm:gap-3 min-h-[60px] sm:min-h-[74px]">
         {/* Left: Prominent AAROGYA Logo & Commercial AgriTech Branding */}
         <div className="flex items-center gap-2 sm:gap-3.5 shrink-0 min-w-0">
-          {/* AAROGYA Logo Squircle Badge with Deep Teal Gradient & Soft Mint Pulse */}
+          {/* AAROGYA Brand Icon */}
           <div
             id="aarogya-brand-logo"
-            className="w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-gradient-to-br from-[#044e42] via-[#023d33] to-[#012822] flex items-center justify-center text-white shadow-md shadow-[#023d33]/20 border border-teal-600/30 ring-1 ring-emerald-400/30 shrink-0 transition-transform hover:scale-[1.02]"
+            className="w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-white/95 flex items-center justify-center shadow-md shadow-[#023d33]/15 border border-emerald-900/10 shrink-0 p-1 transition-transform hover:scale-[1.02]"
           >
-            <Activity className="w-5 h-5 sm:w-6.5 sm:h-6.5 text-[#A7F3D0]" />
+            <BrandLogo variant="icon" theme="light" size="md" className="w-full h-full" alt="AAROGYA" />
           </div>
 
           {/* Prominent Name & Clean Bold Poppins Subtitle */}
