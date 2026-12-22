@@ -279,11 +279,11 @@ export const CowDetailView: React.FC<CowDetailViewProps> = ({
 
         <div className="flex items-center gap-4">
           {/* Cow Avatar in Teal Container */}
-          <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-[#00695C] p-1.5 flex items-center justify-center shrink-0 shadow-sm">
+          <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white/20 p-1 flex items-center justify-center shrink-0 shadow-lg ring-2 ring-white/50">
             <img
               src={cow.photoUrl}
               alt={cow.name}
-              className="w-full h-full rounded-xl object-cover"
+              className="w-full h-full rounded-full object-cover"
             />
           </div>
 
