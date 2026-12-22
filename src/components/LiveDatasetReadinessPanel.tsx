@@ -48,7 +48,7 @@ export const LiveDatasetReadinessPanel: React.FC = () => {
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <BarChart3 className="w-4 h-4 text-[#1B5E3A]" />
-          <h3 className="text-sm font-bold text-[#0F1F16]">ML Dataset Readiness (Neon)</h3>
+          <h3 className="text-sm font-bold text-[#0F1F16]">Data Available for Learning</h3>
         </div>
         <button
           type="button"
@@ -63,7 +63,7 @@ export const LiveDatasetReadinessPanel: React.FC = () => {
       {loading && (
         <div className="flex items-center gap-2 text-xs text-[#4A5D52]">
           <Loader2 className="w-4 h-4 animate-spin text-[#1B5E3A]" />
-          Evaluating Neon dataset readiness...
+          Checking available farm data...
         </div>
       )}
 

@@ -112,7 +112,7 @@ export const LiveWarningsPanel: React.FC = () => {
                       onClick={() => handleAction(a.id, 'acknowledge')}
                       className="px-2 py-0.5 rounded border border-[#E2E8E4] text-[11px] font-semibold text-[#4A5D52]"
                     >
-                      Acknowledge
+                      Mark as Seen
                     </button>
                   )}
                   <button
@@ -120,7 +120,7 @@ export const LiveWarningsPanel: React.FC = () => {
                     onClick={() => handleAction(a.id, 'resolve')}
                     className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#1B5E3A] text-white text-[11px] font-semibold"
                   >
-                    <Check className="w-3 h-3" /> Resolve
+                    <Check className="w-3 h-3" /> Mark as Done
                   </button>
                 </div>
               )}

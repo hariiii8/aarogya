@@ -118,7 +118,7 @@ export const LiveCowSensorPanel: React.FC<LiveCowSensorPanelProps> = ({ cowId })
 
       {!loading && !error && history.length === 0 && (
         <p className="text-xs text-[#4A5D52]">
-          No live ESP32 sensor readings recorded in Neon for <strong>{cowId}</strong> yet.
+          No recent cow readings recorded for <strong>{cowId}</strong> yet.
         </p>
       )}
 
@@ -278,7 +278,7 @@ export const LiveCowSensorPanel: React.FC<LiveCowSensorPanelProps> = ({ cowId })
                     }}
                     className="px-1.5 py-0.5 rounded border border-[#E2E8E4] text-[10px] font-semibold text-[#1B5E3A] hover:bg-emerald-50"
                   >
-                    Mark Resolved
+                    Mark as Done
                   </button>
                 )}
                 <span
