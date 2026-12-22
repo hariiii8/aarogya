@@ -21,6 +21,9 @@ test('BottomNavigation implements coordinated U-notch, floating emerald circle, 
     'utf8'
   );
   assert.ok(header.includes('fixed top-0 left-0 right-0'));
+
+  const css = fs.readFileSync(path.resolve(process.cwd(), 'src', 'index.css'), 'utf8');
+  assert.ok(css.includes('.liquid-glass-champagne'));
 });
 
 test('My Cows and CowDetailView use Liquid Glass and circular portrait', () => {

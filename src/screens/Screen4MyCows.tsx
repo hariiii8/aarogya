@@ -558,15 +558,6 @@ export const Screen4MyCows: React.FC<Screen4MyCowsProps> = ({
                     </div>
                   </div>
 
-                  {/* Breed, Stall & Lactation Stage */}
-                  <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-xs text-slate-600 font-medium">
-                    <span className="text-slate-700 font-medium truncate text-xs sm:text-sm">
-                      {cow.breed} • {cleanLactation}
-                    </span>
-                    <span className="text-slate-700 font-semibold font-mono text-xs sm:text-sm shrink-0">
-                      Stall {cow.stall}
-                    </span>
-                  </div>
                 </div>
               </div>
 
