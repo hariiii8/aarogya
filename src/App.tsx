@@ -11,6 +11,8 @@ import {
 import { AndroidStatusBar } from './components/AndroidSystemBar';
 import { BottomNavigation } from './components/BottomNavigation';
 import { Screen1Login } from './screens/Screen1Login';
+import { WelcomePage } from './screens/WelcomePage';
+import { PwaInstallBanner } from './components/PwaInstallBanner';
 import { Screen2SetupWizard } from './screens/Screen2SetupWizard';
 import { Screen3Home } from './screens/Screen3Home';
 import { Screen4MyCows } from './screens/Screen4MyCows';
@@ -32,6 +34,9 @@ import {
 export default function App() {
   // Navigation state
   const [currentScreen, setCurrentScreen] = useState<AppScreen>('screen_1_login');
+  const [showWelcome, setShowWelcome] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? window.location.pathname !== '/login' : true
+  );
   const [activeTab, setActiveTab] = useState<BottomTabType>('home');
   const [previousScreen, setPreviousScreen] = useState<AppScreen>('screen_3_home');
 
@@ -405,6 +410,24 @@ export default function App() {
   const showBottomNav =
     currentScreen !== 'screen_1_login' &&
     currentScreen !== 'screen_2_setup';
+
+  if (currentScreen === 'screen_1_login' && showWelcome) {
+    return (
+      <>
+        <WelcomePage
+          currentLang={currentLang}
+          onSelectLang={setCurrentLang}
+          onGetStarted={() => {
+            setShowWelcome(false);
+            if (typeof window !== 'undefined') {
+              window.history.pushState({}, '', '/login');
+            }
+          }}
+        />
+        <PwaInstallBanner />
+      </>
+    );
+  }
 
   return (
     <div
