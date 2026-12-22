@@ -704,7 +704,7 @@ export const Screen4MyCows: React.FC<Screen4MyCowsProps> = ({
                   required
                   value={newCowId}
                   onChange={(e) => setNewCowId(e.target.value)}
-                  placeholder="e.g. C-049"
+                  placeholder="Enter cow identification number"
                   className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-mono font-bold text-slate-900 focus:outline-none focus:border-emerald-700 focus:ring-1 focus:ring-emerald-700"
                 />
               </div>
@@ -717,7 +717,7 @@ export const Screen4MyCows: React.FC<Screen4MyCowsProps> = ({
                   type="text"
                   value={newCowRfid}
                   onChange={(e) => setNewCowRfid(e.target.value)}
-                  placeholder="e.g. 982-049"
+                  placeholder="Enter RFID tag number"
                   className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-mono font-bold text-slate-900 focus:outline-none focus:border-emerald-700 focus:ring-1 focus:ring-emerald-700"
                 />
               </div>
@@ -731,7 +731,7 @@ export const Screen4MyCows: React.FC<Screen4MyCowsProps> = ({
                   required
                   value={newCowName}
                   onChange={(e) => setNewCowName(e.target.value)}
-                  placeholder="e.g. Gauri II"
+                  placeholder="Enter cow name"
                   className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-semibold text-slate-900 focus:outline-none focus:border-emerald-700 focus:ring-1 focus:ring-emerald-700 font-sans"
                 />
               </div>
@@ -777,7 +777,7 @@ export const Screen4MyCows: React.FC<Screen4MyCowsProps> = ({
                   max="700"
                   value={newCowRumination}
                   onChange={(e) => setNewCowRumination(e.target.value)}
-                  placeholder="e.g. 480"
+                  placeholder="Enter body weight (kg)"
                   className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-mono font-bold text-slate-900 focus:outline-none focus:border-emerald-700 focus:ring-1 focus:ring-emerald-700"
                 />
               </div>

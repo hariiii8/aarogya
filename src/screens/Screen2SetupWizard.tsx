@@ -135,11 +135,11 @@ export const Screen2SetupWizard: React.FC<Screen2SetupWizardProps> = ({
   const [cowImagePreview, setCowImagePreview] = useState<string>(
     'https://images.unsplash.com/photo-1570042225831-d98fa7577f1e?w=600&auto=format&fit=crop&q=80'
   );
-  const [cowId, setCowId] = useState('C-024');
-  const [cowRfid, setCowRfid] = useState('982-024');
+  const [cowId, setCowId] = useState('');
+  const [cowRfid, setCowRfid] = useState('');
   const [editingCowForRfid, setEditingCowForRfid] = useState<Cow | null>(null);
   const [editingRfidValue, setEditingRfidValue] = useState('');
-  const [cowName, setCowName] = useState('Lakshmi');
+  const [cowName, setCowName] = useState('');
   const breedOptions = [
     'HF Cross (Holstein Friesian)',
     'Jersey Cross',
@@ -150,7 +150,7 @@ export const Screen2SetupWizard: React.FC<Screen2SetupWizardProps> = ({
     'Country / Native Cow',
   ];
   const [cattleBreed, setCattleBreed] = useState(breedOptions[0]);
-  const [cowAge, setCowAge] = useState('4.2 yrs');
+  const [cowAge, setCowAge] = useState('');
   const lactationOptions = [
     '1st Calving / Fresh Milking (Early Stage)',
     '2nd Calving / In Full Milk (Mid Stage)',
@@ -158,7 +158,7 @@ export const Screen2SetupWizard: React.FC<Screen2SetupWizardProps> = ({
     'Dry Period / Resting (Pregnant, Not Milking)',
   ];
   const [lactationCycle, setLactationCycle] = useState(lactationOptions[1]);
-  const [milkYield, setMilkYield] = useState('24.5 L/day');
+  const [milkYield, setMilkYield] = useState('');
   const vaccinationOptions = [
     '✅ All Vaccines Given (FMD / Foot & Mouth Protected)',
     '⚠️ Partially Vaccinated (Next dose pending)',
@@ -167,7 +167,7 @@ export const Screen2SetupWizard: React.FC<Screen2SetupWizardProps> = ({
   ];
   const [vaccinationStatus, setVaccinationStatus] = useState(vaccinationOptions[0]);
   const [hasPreviousDisease, setHasPreviousDisease] = useState<'Yes' | 'No'>('Yes');
-  const [diseaseNotes, setDiseaseNotes] = useState('Prior teat irritation in Left-Rear quarter; treated with barrier dip');
+  const [diseaseNotes, setDiseaseNotes] = useState('');
 
   // Registered Herd List
   const [herdList, setHerdList] = useState<Cow[]>(
@@ -574,7 +574,7 @@ export const Screen2SetupWizard: React.FC<Screen2SetupWizardProps> = ({
                       required
                       value={farmName}
                       onChange={(e) => setFarmName(e.target.value)}
-                      placeholder="e.g. Velan Dairy & Cattle Farm"
+                      placeholder="Enter your farm name"
                       className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-700 font-medium text-slate-900"
                     />
                   </div>
@@ -596,7 +596,7 @@ export const Screen2SetupWizard: React.FC<Screen2SetupWizardProps> = ({
                     required
                     value={location}
                     onChange={(e) => setLocation(e.target.value)}
-                    placeholder="e.g. Salem, Tamil Nadu"
+                    placeholder="Enter your farm location"
                     className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-700 font-medium text-slate-900"
                   />
                 </div>
@@ -754,7 +754,7 @@ export const Screen2SetupWizard: React.FC<Screen2SetupWizardProps> = ({
                       type="text"
                       value={milkingSchedule}
                       onChange={(e) => setMilkingSchedule(e.target.value)}
-                      placeholder="e.g. Morning 5:00 AM & Evening 5:00 PM"
+                      placeholder="Enter milking schedule"
                       className="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-700 font-medium text-slate-900 text-xs"
                     />
                   </div>
@@ -909,7 +909,7 @@ export const Screen2SetupWizard: React.FC<Screen2SetupWizardProps> = ({
                     required
                     value={cowRfid}
                     onChange={(e) => setCowRfid(e.target.value)}
-                    placeholder="e.g. 982-024"
+                    placeholder="Enter RFID tag number"
                     className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-700 font-mono font-bold text-slate-900"
                   />
                 </div>
@@ -926,7 +926,7 @@ export const Screen2SetupWizard: React.FC<Screen2SetupWizardProps> = ({
                   required
                   value={cowName}
                   onChange={(e) => setCowName(e.target.value)}
-                  placeholder="e.g. Lakshmi"
+                  placeholder="Enter cow name"
                   className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-700 font-medium text-slate-900"
                 />
               </div>
@@ -961,7 +961,7 @@ export const Screen2SetupWizard: React.FC<Screen2SetupWizardProps> = ({
                   required
                   value={cowAge}
                   onChange={(e) => setCowAge(e.target.value)}
-                  placeholder="e.g. 4.2 yrs"
+                  placeholder="Enter cow age"
                   className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-700 font-medium text-slate-900"
                 />
               </div>
@@ -996,7 +996,7 @@ export const Screen2SetupWizard: React.FC<Screen2SetupWizardProps> = ({
                   required
                   value={milkYield}
                   onChange={(e) => setMilkYield(e.target.value)}
-                  placeholder="e.g. 24.5 L/day"
+                  placeholder="Enter average daily milk yield"
                   className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-700 font-mono font-bold text-slate-900"
                 />
               </div>
@@ -1222,7 +1222,7 @@ export const Screen2SetupWizard: React.FC<Screen2SetupWizardProps> = ({
                       required
                       value={editingRfidValue}
                       onChange={(e) => setEditingRfidValue(e.target.value)}
-                      placeholder="e.g. 982-024"
+                      placeholder="Enter RFID tag number"
                       className="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-mono font-bold text-emerald-950 focus:ring-2 focus:ring-emerald-700"
                     />
                     <p className="text-[10px] text-slate-500 mt-1.5 leading-relaxed">
@@ -1441,7 +1441,7 @@ export const Screen2SetupWizard: React.FC<Screen2SetupWizardProps> = ({
                       type="text"
                       value={vetName}
                       onChange={(e) => setVetName(e.target.value)}
-                      placeholder="Dr. Rajesh Sharma"
+                      placeholder="Enter veterinarian name"
                       className="w-full pl-8 pr-2.5 py-2 bg-slate-50 border border-slate-200 rounded-xl font-medium text-slate-900 text-xs focus:ring-2 focus:ring-emerald-700"
                     />
                   </div>
