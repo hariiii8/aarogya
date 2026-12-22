@@ -43,7 +43,7 @@ export const LiveDatasetReadinessPanel: React.FC = () => {
   return (
     <section
       aria-label="ML Dataset Readiness"
-      className="bg-white border border-[#E2E8E4] rounded-xl p-4 space-y-3"
+      className="liquid-glass-champagne rounded-3xl p-4 sm:p-5 space-y-3 liquid-morph"
     >
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
