@@ -1,10 +1,40 @@
 import express from 'express';
-import { createServer as createViteServer } from 'vite';
 import dotenv from 'dotenv';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { GoogleGenAI } from '@google/genai';
 import nodemailer from 'nodemailer';
+import { evaluateSensorTrust } from './api/sensor/validate';
+import { getSensorHistory, ingestSensorReading } from './api/sensor/ingest';
+import {
+  aggregateDailyFeatureInNeon,
+  archiveCowInNeon,
+  createCowInNeon,
+  extractNeonDatasetReadiness,
+  getCollectionOverviewFromNeon,
+  getCowDailyFeaturesAndWindow,
+  getCowDataQualitySummary,
+  getCowFromNeon,
+  getCowHistoryFromNeon,
+  getOperationalDashboardMetrics,
+  ingestSensorToNeon,
+  listCowsFromNeon,
+  listDevicesFromNeon,
+  listHealthEventsFromNeon,
+  listMonitoringAlertsFromNeon,
+  listSensorsFromNeon,
+  persistMonitoringWarningsForCow,
+  recordHealthEventInNeon,
+  recoverDailyFeaturesInNeon,
+  registerDeviceInNeon,
+  registerSensorInNeon,
+  updateCowInNeon,
+  updateDeviceInNeon,
+  updateHealthEventInNeon,
+  updateMonitoringAlertStatusInNeon,
+} from './api/_db/queries';
+import { listModelVersionsFromNeon, runInferenceForCow, runSupervisedTrainingGate } from './api/_ml/pipeline';
+import { analyzeCowHealthTrend, evaluateMonitoringWarnings } from './api/_monitoring/engine';
 
 dotenv.config();
 
@@ -121,7 +151,7 @@ I am monitoring your dairy herd including ${cowName} (${cowId}) in Stall ${cowCo
 What specific cattle health or milking question can I assist you with?`;
 }
 
-async function startServer() {
+export function createApiApp() {
   const app = express();
   app.use(express.json());
 
@@ -254,6 +284,396 @@ CRITICAL DOMAIN RULES:
     res.json({ status: 'ok', app: 'AAROGYA Bovine Health', timestamp: new Date().toISOString() });
   });
 
+  // Sensor Trust Validation & Risk Gate endpoint
+  app.post('/api/sensor/validate', (req, res) => {
+    const result = evaluateSensorTrust(req.body || {});
+    res.json(result);
+  });
+
+  // Sensor Ingestion & Sequential History endpoints (ESP32 -> Neon PostgreSQL)
+  app.post('/api/sensor/ingest', async (req, res) => {
+    try {
+      const expectedKey = process.env.ESP32_DEVICE_KEY;
+      if (expectedKey && req.headers['x-device-key'] !== expectedKey) {
+        return res.status(401).json({ saved: false, error: 'Unauthorized ESP32 device key' });
+      }
+      const b = req.body || {};
+      const cowCode = b.cowCode || b.cowId;
+      if (!cowCode) {
+        return res.status(400).json({ saved: false, error: 'cowCode (or cowId) is required' });
+      }
+      if (process.env.DATABASE_URL) {
+        const result = await ingestSensorToNeon({
+          cowCode: String(cowCode),
+          sensorType: String(b.sensorType || 'temperature'),
+          value: b.value === undefined || b.value === null ? null : Number(b.value),
+          unit: b.unit ? String(b.unit) : undefined,
+          recordedAt: b.timestamp ? String(b.timestamp) : undefined,
+          deviceId: b.deviceId ? String(b.deviceId) : undefined,
+          batteryPct: b.batteryPct !== undefined ? Number(b.batteryPct) : null,
+          rssiDbm: b.rssiDbm !== undefined ? Number(b.rssiDbm) : null,
+          sequenceNumber: b.sequenceNumber !== undefined ? Number(b.sequenceNumber) : null,
+        });
+        if (!result.saved && result.error?.includes('not found')) {
+          return res.status(404).json(result);
+        }
+        return res.json(result);
+      }
+      const record = ingestSensorReading(b);
+      return res.json(record);
+    } catch (err: any) {
+      return res.status(500).json({ saved: false, error: err?.message || 'Sensor ingestion failed' });
+    }
+  });
+
+  app.get('/api/sensor/history', (req, res) => {
+    const cowId = req.query?.cowId ? String(req.query.cowId) : undefined;
+    res.json({ records: getSensorHistory(cowId) });
+  });
+
+  // Neon PostgreSQL Cow & Longitudinal Data Endpoints
+  app.get('/api/cows', async (_req, res) => {
+    try {
+      const data = await listCowsFromNeon();
+      res.json(data);
+    } catch (err: any) {
+      res.status(500).json({ error: err?.message || 'Failed to list cows' });
+    }
+  });
+
+  app.get('/api/cows/:id', async (req, res) => {
+    try {
+      const cow = await getCowFromNeon(req.params.id);
+      if (!cow) return res.status(404).json({ error: 'Cow not found' });
+      res.json({ cow, source: 'neon' });
+    } catch (err: any) {
+      res.status(500).json({ error: err?.message || 'Failed to fetch cow' });
+    }
+  });
+
+  app.post('/api/cows', async (req, res) => {
+    try {
+      const { cow_code, name, breed, lactation_number, days_in_milk } = req.body || {};
+      if (!cow_code || !name) return res.status(400).json({ error: 'cow_code and name are required' });
+      const cow = await createCowInNeon({ cow_code, name, breed, lactation_number, days_in_milk });
+      res.status(201).json({ cow, source: 'neon' });
+    } catch (err: any) {
+      res.status(500).json({ error: err?.message || 'Failed to create cow' });
+    }
+  });
+
+  app.patch('/api/cows/:id', async (req, res) => {
+    try {
+      const cow = await updateCowInNeon(req.params.id, req.body || {});
+      if (!cow) return res.status(404).json({ error: 'Cow not found' });
+      res.json({ cow, source: 'neon' });
+    } catch (err: any) {
+      res.status(500).json({ error: err?.message || 'Failed to update cow' });
+    }
+  });
+
+  app.post('/api/cows/:id/archive', async (req, res) => {
+    try {
+      const cow = await archiveCowInNeon(req.params.id);
+      if (!cow) return res.status(404).json({ error: 'Cow not found' });
+      res.json({ cow, archived: true, source: 'neon' });
+    } catch (err: any) {
+      res.status(500).json({ error: err?.message || 'Failed to archive cow' });
+    }
+  });
+
+  app.get('/api/cows/:id/history', async (req, res) => {
+    try {
+      const limit = Number(req.query?.limit || 50);
+      const offset = Number(req.query?.offset || 0);
+      const data = await getCowHistoryFromNeon(req.params.id, limit, offset);
+      res.json(data);
+    } catch (err: any) {
+      res.status(500).json({ error: err?.message || 'Failed to fetch cow history' });
+    }
+  });
+
+  app.get('/api/cows/:id/daily-features', async (req, res) => {
+    try {
+      const data = await getCowDailyFeaturesAndWindow(req.params.id);
+      res.json(data);
+    } catch (err: any) {
+      res.status(500).json({ error: err?.message || 'Failed to fetch daily features' });
+    }
+  });
+
+  app.get('/api/cows/:id/baseline', async (req, res) => {
+    try {
+      const data = await getCowDailyFeaturesAndWindow(req.params.id);
+      res.json({ baseline: data.baseline, source: data.source });
+    } catch (err: any) {
+      res.status(500).json({ error: err?.message || 'Failed to fetch baseline' });
+    }
+  });
+
+  app.get('/api/cows/:id/health-events', async (req, res) => {
+    try {
+      const data = await listHealthEventsFromNeon(req.params.id);
+      res.json(data);
+    } catch (err: any) {
+      res.status(500).json({ error: err?.message || 'Failed to fetch health events' });
+    }
+  });
+
+  app.post('/api/cows/:id/health-events', async (req, res) => {
+    try {
+      const { event_type, event_date } = req.body || {};
+      if (!event_type || !event_date) {
+        return res.status(400).json({ error: 'event_type and event_date are required' });
+      }
+      const event = await recordHealthEventInNeon(req.params.id, req.body);
+      res.status(201).json({ event, source: 'neon' });
+    } catch (err: any) {
+      res.status(500).json({ error: err?.message || 'Failed to record health event' });
+    }
+  });
+
+  app.patch('/api/health-events/:eventId', async (req, res) => {
+    try {
+      const b = req.body || {};
+      const vetKey = process.env.VET_CONFIRM_KEY;
+      if (b.clinical_confirmation === true && (!vetKey || req.headers['x-vet-key'] !== vetKey)) {
+        return res.status(403).json({ error: 'Veterinarian authorization required (VET_CONFIRM_KEY missing or invalid)' });
+      }
+      const event = await updateHealthEventInNeon(req.params.eventId, b);
+      if (!event) return res.status(404).json({ error: 'Health event not found' });
+      res.json({ event, source: 'neon' });
+    } catch (err: any) {
+      res.status(500).json({ error: err?.message || 'Failed to update health event' });
+    }
+  });
+
+  app.get('/api/cows/:id/data-quality', async (req, res) => {
+    try {
+      const data = await getCowDataQualitySummary(req.params.id);
+      res.json(data);
+    } catch (err: any) {
+      res.status(500).json({ error: err?.message || 'Failed to fetch data quality summary' });
+    }
+  });
+
+  app.post('/api/cows/:id/daily-features/aggregate', async (req, res) => {
+    try {
+      const featureDate = String(req.body?.featureDate || new Date().toISOString().slice(0, 10));
+      const row = await aggregateDailyFeatureInNeon(req.params.id, featureDate);
+      if (!row) return res.status(404).json({ error: 'Cow not found or database unavailable' });
+      res.json({ dailyFeature: row, source: 'neon' });
+    } catch (err: any) {
+      res.status(500).json({ error: err?.message || 'Failed to aggregate daily features' });
+    }
+  });
+
+  app.post('/api/cows/:id/daily-features/recover', async (_req, res) => {
+    return res.status(403).json({
+      error: 'Daily feature recovery is restricted to internal server-side execution until admin authentication is implemented',
+    });
+  });
+
+  app.get('/api/devices', async (_req, res) => {
+    try {
+      const data = await listDevicesFromNeon();
+      res.json(data);
+    } catch (err: any) {
+      res.status(500).json({ error: err?.message || 'Failed to list devices' });
+    }
+  });
+
+  app.post('/api/devices', async (req, res) => {
+    try {
+      const { device_identifier, cow_code, firmware_version } = req.body || {};
+      if (!device_identifier) return res.status(400).json({ error: 'device_identifier is required' });
+      const device = await registerDeviceInNeon({ device_identifier, cow_code, firmware_version });
+      res.status(201).json({ device, source: 'neon' });
+    } catch (err: any) {
+      res.status(500).json({ error: err?.message || 'Failed to register device' });
+    }
+  });
+
+  app.patch('/api/devices/:deviceId', async (req, res) => {
+    try {
+      const device = await updateDeviceInNeon(req.params.deviceId, req.body || {});
+      if (!device) return res.status(404).json({ error: 'Device not found' });
+      res.json({ device, source: 'neon' });
+    } catch (err: any) {
+      res.status(500).json({ error: err?.message || 'Failed to update device' });
+    }
+  });
+
+  app.get('/api/sensors', async (req, res) => {
+    try {
+      const cowId = req.query?.cowId ? String(req.query.cowId) : undefined;
+      const data = await listSensorsFromNeon(cowId);
+      res.json(data);
+    } catch (err: any) {
+      res.status(500).json({ error: err?.message || 'Failed to list sensors' });
+    }
+  });
+
+  app.post('/api/sensors', async (req, res) => {
+    try {
+      const { cow_code, sensor_identifier, sensor_type, unit } = req.body || {};
+      if (!cow_code || !sensor_identifier || !sensor_type || !unit) {
+        return res.status(400).json({ error: 'cow_code, sensor_identifier, sensor_type, and unit are required' });
+      }
+      const sensor = await registerSensorInNeon({ cow_code, sensor_identifier, sensor_type, unit });
+      res.status(201).json({ sensor, source: 'neon' });
+    } catch (err: any) {
+      res.status(500).json({ error: err?.message || 'Failed to register sensor' });
+    }
+  });
+
+  app.get('/api/_ml/dataset-readiness', async (_req, res) => {
+    try {
+      const data = await extractNeonDatasetReadiness();
+      res.json(data);
+    } catch (err: any) {
+      res.status(500).json({ error: err?.message || 'Failed to evaluate dataset readiness' });
+    }
+  });
+
+  app.get('/api/dashboard/metrics', async (_req, res) => {
+    try {
+      const data = await getOperationalDashboardMetrics();
+      res.json(data);
+    } catch (err: any) {
+      res.status(500).json({ error: err?.message || 'Failed to load dashboard metrics' });
+    }
+  });
+
+  app.get('/api/collection/overview', async (_req, res) => {
+    try {
+      const data = await getCollectionOverviewFromNeon();
+      res.json(data);
+    } catch (err: any) {
+      res.status(500).json({ error: err?.message || 'Failed to load collection overview' });
+    }
+  });
+
+  app.get('/api/cows/:id/trends', async (req, res) => {
+    try {
+      const [df, dq] = await Promise.all([
+        getCowDailyFeaturesAndWindow(req.params.id),
+        getCowDataQualitySummary(req.params.id),
+      ]);
+      const trend = analyzeCowHealthTrend(df.dailyFeatures, df.baseline);
+      const warnings = evaluateMonitoringWarnings(trend, {
+        invalidReadingsCount: dq.summary?.invalidReadings ?? 0,
+      });
+      res.json({ cowId: req.params.id, trend, warnings, source: df.source });
+    } catch (err: any) {
+      res.status(500).json({ error: err?.message || 'Failed to analyze cow trends' });
+    }
+  });
+
+  app.get('/api/herd/intelligence', async (_req, res) => {
+    try {
+      const [overview, dash] = await Promise.all([
+        getCollectionOverviewFromNeon(),
+        getOperationalDashboardMetrics(),
+      ]);
+      res.json({
+        source: overview.source,
+        metrics: dash.metrics,
+        cows: overview.cows,
+      });
+    } catch (err: any) {
+      res.status(500).json({ error: err?.message || 'Failed to load herd intelligence' });
+    }
+  });
+
+  app.post('/api/_monitoring/evaluate', async (_req, res) => {
+    try {
+      const cowsRes = await listCowsFromNeon();
+      if (cowsRes.source !== 'neon') {
+        return res.status(503).json({ error: 'Database unavailable' });
+      }
+      let alertsCreated = 0;
+      for (const cow of cowsRes.cows) {
+        const [df, dq] = await Promise.all([
+          getCowDailyFeaturesAndWindow(cow.id),
+          getCowDataQualitySummary(cow.id),
+        ]);
+        const trend = analyzeCowHealthTrend(df.dailyFeatures, df.baseline);
+        const warnings = evaluateMonitoringWarnings(trend, {
+          invalidReadingsCount: dq.summary?.invalidReadings ?? 0,
+        });
+        alertsCreated += await persistMonitoringWarningsForCow(cow.id, warnings);
+      }
+      res.json({
+        evaluatedAt: new Date().toISOString(),
+        cowsEvaluated: cowsRes.cows.length,
+        alertsCreated,
+        source: 'neon',
+      });
+    } catch (err: any) {
+      res.status(500).json({ error: err?.message || 'Monitoring evaluation failed' });
+    }
+  });
+
+  app.get('/api/_monitoring/alerts', async (req, res) => {
+    try {
+      const status = req.query?.status ? String(req.query.status) : undefined;
+      const data = await listMonitoringAlertsFromNeon(status);
+      res.json(data);
+    } catch (err: any) {
+      res.status(500).json({ error: err?.message || 'Failed to load monitoring alerts' });
+    }
+  });
+
+  app.patch('/api/_monitoring/alerts/:alertId/acknowledge', async (req, res) => {
+    try {
+      const alert = await updateMonitoringAlertStatusInNeon(req.params.alertId, 'ACKNOWLEDGED');
+      if (!alert) return res.status(404).json({ error: 'Alert not found' });
+      res.json({ alert, source: 'neon' });
+    } catch (err: any) {
+      res.status(500).json({ error: err?.message || 'Failed to acknowledge alert' });
+    }
+  });
+
+  app.patch('/api/_monitoring/alerts/:alertId/resolve', async (req, res) => {
+    try {
+      const alert = await updateMonitoringAlertStatusInNeon(req.params.alertId, 'RESOLVED');
+      if (!alert) return res.status(404).json({ error: 'Alert not found' });
+      res.json({ alert, source: 'neon' });
+    } catch (err: any) {
+      res.status(500).json({ error: err?.message || 'Failed to resolve alert' });
+    }
+  });
+
+  app.post('/api/_ml/train', async (_req, res) => {
+    try {
+      const gate = await runSupervisedTrainingGate();
+      res.status(gate.trained ? 200 : 422).json(gate);
+    } catch (err: any) {
+      res.status(500).json({ error: err?.message || 'Failed to evaluate training gate' });
+    }
+  });
+
+  app.get('/api/_ml/models', async (_req, res) => {
+    try {
+      const data = await listModelVersionsFromNeon();
+      res.json(data);
+    } catch (err: any) {
+      res.status(500).json({ error: err?.message || 'Failed to list model versions' });
+    }
+  });
+
+  app.post('/api/_ml/predict', async (req, res) => {
+    try {
+      const cowCode = String(req.body?.cowCode || req.body?.cowId || '');
+      if (!cowCode) return res.status(400).json({ available: false, error: 'cowCode is required' });
+      const result = await runInferenceForCow(cowCode);
+      return res.status(result.statusCode).json(result);
+    } catch (err: any) {
+      return res.status(500).json({ available: false, error: err?.message || 'Inference failed' });
+    }
+  });
+
   // FREE SMS via Gmail + carrier email-to-SMS gateways (nodemailer)
   const CARRIER_GATEWAYS: Record<string, string> = {
     'jio': 'jsmstxt.in',
@@ -319,8 +739,17 @@ CRITICAL DOMAIN RULES:
     }
   });
 
+  return app;
+}
+
+export const apiApp = createApiApp();
+
+async function startServer() {
+  const app = apiApp;
+
   // Mount Vite in dev mode
   if (!isProd) {
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',
@@ -338,4 +767,6 @@ CRITICAL DOMAIN RULES:
   });
 }
 
-startServer();
+if (!process.env.VERCEL) {
+  startServer();
+}

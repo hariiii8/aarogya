@@ -34,6 +34,10 @@ import {
 } from 'lucide-react';
 import React, { useState, useEffect, useMemo } from 'react';
 import { RiskBadge } from '../components/RiskBadge';
+import { LiveHerdBanner } from '../components/LiveHerdBanner';
+import { LiveDevicePanel } from '../components/LiveDevicePanel';
+import { LiveDatasetReadinessPanel } from '../components/LiveDatasetReadinessPanel';
+import { LiveWarningsPanel } from '../components/LiveWarningsPanel';
 import { buildMastitisMessage, checkAndAlertHighScc, sendSmsAlert } from '../utils/alerts';
 import {
   COWS_DATA,
@@ -48,6 +52,8 @@ import { Cow, FarmSetupData, FarmerActionItem, LanguageCode } from '../types';
 import fixedDairyHeroImg from '../assets/images/aarogya_fixed_hero_1789898188125.jpg';
 
 interface Screen3HomeProps {
+  dataMode?: 'live' | 'demo';
+  onDataModeChange?: (mode: 'live' | 'demo') => void;
   farmerName?: string;
   farmSetup?: FarmSetupData;
   currentLang: LanguageCode;
@@ -61,6 +67,8 @@ interface Screen3HomeProps {
 }
 
 export const Screen3Home: React.FC<Screen3HomeProps> = ({
+  dataMode = 'live',
+  onDataModeChange,
   farmerName = FARMER_PROFILE.name || 'Murugan Natarajan',
   farmSetup,
   currentLang,
@@ -427,6 +435,21 @@ export const Screen3Home: React.FC<Screen3HomeProps> = ({
 
   return (
     <div id="screen-3-home" className="space-y-4 pb-24">
+      <LiveHerdBanner dataMode={dataMode} onDataModeChange={onDataModeChange} />
+      {dataMode === 'live' ? (
+        <>
+          <section className="bg-white border border-[#E2E8E4] rounded-xl p-5 space-y-2">
+            <h2 className="text-sm font-bold text-[#0F1F16]">Live Farm Overview (Neon PostgreSQL)</h2>
+            <p className="text-xs text-[#4A5D52]">
+              LIVE mode displays only verified records from Neon PostgreSQL. Simulated demo cards and mock mastitis statistics are hidden. Use <strong>Add Cow</strong> above to register cattle, or click <strong>Switch to Demo</strong> to preview sample herd workflows.
+            </p>
+          </section>
+          <LiveDevicePanel />
+          <LiveWarningsPanel />
+          <LiveDatasetReadinessPanel />
+        </>
+      ) : (
+        <>
       {/* SECTION 1: Welcome Hero Card with Dynamic Time-of-Day Atmosphere & Live Setup Details */}
       <section
         id="home-section-1-welcome"
@@ -1122,6 +1145,8 @@ export const Screen3Home: React.FC<Screen3HomeProps> = ({
           </div>
         </button>
       </section>
+        </>
+      )}
     </div>
   );
 };

@@ -23,8 +23,19 @@
     font-family: var(--font-sans);
     letter-spacing: -0.011em;
     line-height: 1.5;
-    color: #0f172a;
-    background-color: #F8FAF9;
+    color: #0F1F16;
+    background-color: #F6F8F6;
+  }
+
+  /* Agricultural Health Tech Design Tokens */
+  :root {
+    --ag-bg: #F6F8F6;
+    --ag-surface: #FFFFFF;
+    --ag-border: #E2E8E4;
+    --ag-primary: #1B5E3A;
+    --ag-primary-tint: #EBF5EE;
+    --ag-text: #0F1F16;
+    --ag-text-muted: #4A5D52;
   }
 
   h1, h2, h3, h4, h5, h6 {

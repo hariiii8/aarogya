@@ -39,6 +39,7 @@ import {
 import React, { useState } from 'react';
 import pastureHeroImg from '../assets/images/best_panoramic_cows_header.jpg';
 import { RiskBadge } from '../components/RiskBadge';
+import { LiveHerdBanner } from '../components/LiveHerdBanner';
 import {
   BARN_STALLS,
   COWS_DATA,
@@ -49,6 +50,8 @@ import {
 import { Cow, FarmSetupData, HerdSubSection, LanguageCode } from '../types';
 
 interface Screen6HerdProps {
+  dataMode?: 'live' | 'demo';
+  onDataModeChange?: (mode: 'live' | 'demo') => void;
   initialSubSection?: HerdSubSection;
   highlightStall?: number | null;
   currentLang: LanguageCode;
@@ -60,6 +63,8 @@ interface Screen6HerdProps {
 }
 
 export const Screen6Herd: React.FC<Screen6HerdProps> = ({
+  dataMode = 'live',
+  onDataModeChange,
   initialSubSection = 'recommendations',
   highlightStall = null,
   currentLang,
@@ -265,6 +270,16 @@ export const Screen6Herd: React.FC<Screen6HerdProps> = ({
 
   return (
     <div id="screen-6-herd" className="space-y-3.5 pb-24">
+      <LiveHerdBanner dataMode={dataMode} onDataModeChange={onDataModeChange} />
+      {dataMode === 'live' ? (
+        <section className="bg-white border border-[#E2E8E4] rounded-xl p-5 space-y-2">
+          <h2 className="text-sm font-bold text-[#0F1F16]">Live Herd Analytics (Neon PostgreSQL)</h2>
+          <p className="text-xs text-[#4A5D52]">
+            Insufficient longitudinal sensor history in Neon PostgreSQL to compute 7-day herd trends. Simulated demo charts are hidden in LIVE mode. Ingest daily cow sensor readings via <code>POST /api/sensor/ingest</code> or click <strong>Switch to Demo</strong> above to preview sample analytics.
+          </p>
+        </section>
+      ) : (
+        <>
       {/* 3 Section Tab Selector (Numbers tab removed per user request) */}
       <div className="bg-white p-1 rounded-2xl border border-slate-200 shadow-2xs grid grid-cols-3 gap-1">
         {subSections.map((sub) => {
@@ -1946,6 +1961,8 @@ export const Screen6Herd: React.FC<Screen6HerdProps> = ({
             </div>
           </div>
         </div>
+      )}
+        </>
       )}
     </div>
   );

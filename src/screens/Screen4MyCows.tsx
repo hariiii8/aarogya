@@ -17,12 +17,17 @@ import {
   X,
 } from 'lucide-react';
 import React, { useMemo, useState } from 'react';
+import fallbackCowImg from '../assets/images/indian_dairy_cow_1789880270186.jpg';
+import { LiveHerdBanner } from '../components/LiveHerdBanner';
+import { LiveCowList } from '../components/LiveCowList';
 import { CowDetailView } from '../components/CowDetailView';
 import { RiskBadge } from '../components/RiskBadge';
 import { COWS_DATA, THREE_INPUT_COW_DATA, TRANSLATIONS } from '../data/mockData';
 import { Cow, LanguageCode, RiskLevel } from '../types';
 
 interface Screen4MyCowsProps {
+  dataMode?: 'live' | 'demo';
+  onDataModeChange?: (mode: 'live' | 'demo') => void;
   currentLang: LanguageCode;
   onSelectCow: (cowId: string) => void;
   onShowSnackbar: (msg: string) => void;
@@ -35,6 +40,8 @@ type FilterOption = 'All' | 'High' | 'Moderate' | 'Low' | 'SCC' | 'Rumination';
 type SortOption = 'risk-desc' | 'scc-desc' | 'rumination-asc' | 'stall-asc' | 'yield-desc';
 
 export const Screen4MyCows: React.FC<Screen4MyCowsProps> = ({
+  dataMode = 'live',
+  onDataModeChange,
   currentLang,
   onSelectCow,
   onShowSnackbar,
@@ -312,6 +319,11 @@ export const Screen4MyCows: React.FC<Screen4MyCowsProps> = ({
 
   return (
     <div id="screen-4-my-cows" className="space-y-3.5 sm:space-y-4 pb-24">
+      <LiveHerdBanner dataMode={dataMode} onDataModeChange={onDataModeChange} />
+      {dataMode === 'live' ? (
+        <LiveCowList onSelectCow={onSelectCow} />
+      ) : (
+        <>
       {/* Top Controls: Attractive Search Bar & Add Cow */}
       <div className="flex items-center gap-2 sm:gap-2.5">
         <div className="relative flex-1 min-w-0">
@@ -477,8 +489,12 @@ export const Screen4MyCows: React.FC<Screen4MyCowsProps> = ({
               <div className="flex items-start gap-2.5 sm:gap-3.5">
                 <div className="relative shrink-0">
                   <img
-                    src={cow.photoUrl}
+                    src={cow.photoUrl || fallbackCowImg}
                     alt={cow.name}
+                    onError={(e) => {
+                      const img = e.currentTarget;
+                      if (img.src !== fallbackCowImg) img.src = fallbackCowImg;
+                    }}
                     className="w-14 h-14 sm:w-18 sm:h-18 rounded-2xl object-cover border border-slate-200 shadow-2xs bg-slate-100"
                   />
                   {isHigh && (
@@ -825,6 +841,8 @@ export const Screen4MyCows: React.FC<Screen4MyCowsProps> = ({
             />
           </div>
         </div>
+      )}
+        </>
       )}
     </div>
   );

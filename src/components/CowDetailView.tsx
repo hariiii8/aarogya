@@ -30,6 +30,8 @@ import { getCowHealthDetails } from '../data/cowHealthData';
 import { TRANSLATIONS } from '../data/mockData';
 import { Cow, FarmerActionItem, LanguageCode, RiskLevel, UdderQuarterStatus } from '../types';
 import { RiskBadge } from './RiskBadge';
+import { SensorTrustCard } from './SensorTrustCard';
+import { LiveCowSensorPanel } from './LiveCowSensorPanel';
 import { buildMastitisMessage, sendSmsAlert } from '../utils/alerts';
 
 interface CowDetailViewProps {
@@ -581,16 +583,20 @@ export const CowDetailView: React.FC<CowDetailViewProps> = ({
               </div>
             </div>
 
+            {/* Sensor Data Trust Gate & Live Neon Sensor History */}
+            <SensorTrustCard cow={cow} />
+            <LiveCowSensorPanel cowId={cow.id} />
+
             {/* 4. Telemetry Metrics (2x2 Grid) */}
             <div id="cow-telemetry-metrics-section" className="grid grid-cols-2 gap-2.5">
-              {/* SSC (Somatic Cell Count) */}
+              {/* SCC (Somatic Cell Count) */}
               <div className="bg-white rounded-2xl p-3 sm:p-3.5 border border-slate-200/90 shadow-2xs flex items-center gap-3">
                 <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-[#E1F5FE] text-[#0288D1] flex items-center justify-center shrink-0">
                   <Droplets className="w-5 h-5 sm:w-6 sm:h-6" />
                 </div>
                 <div className="min-w-0">
                   <div className="text-[11px] sm:text-xs text-slate-500 font-medium truncate">
-                    SSC
+                    SCC
                   </div>
                   <div className="flex items-baseline gap-1">
                     <span className="text-base sm:text-lg font-black text-slate-900 font-sans tracking-tight">

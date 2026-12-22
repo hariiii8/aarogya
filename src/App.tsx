@@ -58,6 +58,11 @@ export default function App() {
     return DEFAULT_FARM_SETUP;
   });
 
+  // Scroll to top on screen or tab change
+  React.useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  }, [currentScreen, activeTab]);
+
   // Diagnostic context state
   const [selectedCowId, setSelectedCowId] = useState<string>('C-024');
 
@@ -76,6 +81,7 @@ export default function App() {
   // App settings & simulation states
   const [currentLang, setCurrentLang] = useState<LanguageCode>('en');
   const [isOffline, setIsOffline] = useState(false);
+  const [dataMode, setDataMode] = useState<'live' | 'demo'>('live');
 
   // Farmer name state for onboarding
   const [farmerName, setFarmerName] = useState(DEFAULT_FARM_SETUP.farmerName);
@@ -288,6 +294,8 @@ export default function App() {
       case 'screen_3_home':
         return (
           <Screen3Home
+            dataMode={dataMode}
+            onDataModeChange={setDataMode}
             farmerName={farmSetup.farmerName}
             farmSetup={farmSetup}
             currentLang={currentLang}
@@ -307,6 +315,8 @@ export default function App() {
       case 'screen_4_my_cows':
         return (
           <Screen4MyCows
+            dataMode={dataMode}
+            onDataModeChange={setDataMode}
             currentLang={currentLang}
             onSelectCow={handleOpenCowDiagnostic}
             onShowSnackbar={showToast}
@@ -342,6 +352,8 @@ export default function App() {
       case 'screen_6_herd':
         return (
           <Screen6Herd
+            dataMode={dataMode}
+            onDataModeChange={setDataMode}
             initialSubSection={herdSubSection}
             highlightStall={highlightedStall}
             currentLang={currentLang}

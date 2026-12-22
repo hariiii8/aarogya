@@ -6,3 +6,9 @@ coverage/
 *.log
 .env*
 !.env.example
+
+.vercel
+.env*
+
+# Generated Vercel API bundle
+api/index.mjs

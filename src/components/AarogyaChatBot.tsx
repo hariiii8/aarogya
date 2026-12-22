@@ -410,7 +410,7 @@ export const AarogyaChatBot: React.FC<AarogyaChatBotProps> = ({
     <>
       {/* 1. FLOATING LAUNCHER BUTTON (Visible on all screens) */}
       {!isOpen && (
-        <aside aria-label="AAROGYA AI Assistant" className="fixed bottom-20 right-4 z-40 flex items-center gap-2">
+        <aside aria-label="AAROGYA AI Assistant" className="fixed bottom-28 mb-[env(safe-area-inset-bottom)] right-4 z-40 flex items-center gap-2">
           {/* Pulsing prompt badge */}
           <div
             onClick={onToggle}
