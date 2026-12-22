@@ -438,11 +438,51 @@ export const Screen3Home: React.FC<Screen3HomeProps> = ({
       <LiveHerdBanner dataMode={dataMode} onDataModeChange={onDataModeChange} />
       {dataMode === 'live' ? (
         <>
-          <section className="bg-white border border-[#E2E8E4] rounded-xl p-5 space-y-2">
-            <h2 className="text-sm font-bold text-[#0F1F16]">Live Farm Overview (Neon PostgreSQL)</h2>
-            <p className="text-xs text-[#4A5D52]">
-              LIVE mode displays only verified records from Neon PostgreSQL. Simulated demo cards and mock mastitis statistics are hidden. Use <strong>Add Cow</strong> above to register cattle, or click <strong>Switch to Demo</strong> to preview sample herd workflows.
-            </p>
+          <section className="liquid-glass-elevated rounded-3xl p-5 sm:p-6 space-y-4 liquid-morph">
+            <div className="space-y-1">
+              <h2 className="text-lg sm:text-xl font-bold text-[#0E4937]">
+                Welcome, {activeFarmerName}
+              </h2>
+              <p className="text-xs sm:text-sm text-[#0E4937]/75">
+                Here is today&apos;s overview for your farm. Use <strong>Add Cow</strong> above to register cattle, or switch to Demo to preview sample workflows.
+              </p>
+            </div>
+
+            {/* Symmetrical 2x2 Main Action Grid */}
+            <div className="grid grid-cols-2 gap-3 pt-1">
+              <button
+                type="button"
+                onClick={() => onNavigateToTab('my_cows')}
+                className="rounded-2xl p-4 text-left bg-[#0E4937] text-white shadow-md hover:bg-[#006B50] transition-all cursor-pointer space-y-1"
+              >
+                <span className="text-sm font-bold block">My Cows</span>
+                <span className="text-[11px] text-[#DDF3E9]/90 block">View &amp; manage herd</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigateToTab('herd')}
+                className="liquid-glass-aqua rounded-2xl p-4 text-left text-[#0E4937] hover:shadow-md transition-all cursor-pointer space-y-1"
+              >
+                <span className="text-sm font-bold block">Herd Analytics</span>
+                <span className="text-[11px] text-[#0E4937]/75 block">Health summaries</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigateToTab('veterinarian')}
+                className="liquid-glass-aqua rounded-2xl p-4 text-left text-[#0E4937] hover:shadow-md transition-all cursor-pointer space-y-1"
+              >
+                <span className="text-sm font-bold block">Vet Assistance</span>
+                <span className="text-[11px] text-[#0E4937]/75 block">Ask for guidance</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigateToTab('profile')}
+                className="liquid-glass-aqua rounded-2xl p-4 text-left text-[#0E4937] hover:shadow-md transition-all cursor-pointer space-y-1"
+              >
+                <span className="text-sm font-bold block">Farm &amp; Profile</span>
+                <span className="text-[11px] text-[#0E4937]/75 block">Language &amp; settings</span>
+              </button>
+            </div>
           </section>
           <LiveDevicePanel />
           <LiveWarningsPanel />
