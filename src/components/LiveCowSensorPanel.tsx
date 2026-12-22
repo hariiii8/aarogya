@@ -69,13 +69,13 @@ export const LiveCowSensorPanel: React.FC<LiveCowSensorPanelProps> = ({ cowId })
 
   return (
     <section
-      aria-label="Live Neon Sensor Monitoring"
-      className="bg-white border border-[#E2E8E4] rounded-xl p-4 space-y-3"
+      aria-label="Live Cow Readings"
+      className="liquid-glass-elevated rounded-3xl p-4 sm:p-5 space-y-3.5 liquid-morph"
     >
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <Activity className="w-4 h-4 text-[#1B5E3A]" />
-          <h3 className="text-sm font-bold text-[#0F1F16]">Live Neon Sensor History</h3>
+          <Activity className="w-4 h-4 text-[#0E4937]" />
+          <h3 className="text-sm font-bold text-[#0E4937]">Live Cow Readings</h3>
         </div>
         <div className="flex items-center gap-1">
           {(['24h', '7d', '30d', 'all'] as const).map((r) => (

@@ -87,20 +87,20 @@ export const LiveCowList: React.FC<LiveCowListProps> = ({ onSelectCow, refreshTr
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search live cows by name or code..."
-          className="w-full pl-9 pr-3 py-2 text-xs bg-white border border-[#E2E8E4] rounded-xl"
+          className="w-full pl-9 pr-3 py-2 text-xs liquid-glass rounded-xl text-[#0E4937]"
         />
       </div>
 
       {filtered.length === 0 ? (
-        <div className="bg-white border border-[#E2E8E4] rounded-xl p-6 text-center text-xs text-[#4A5D52]">
+        <div className="liquid-glass-elevated rounded-2xl p-6 text-center text-xs text-[#4A5D52]">
           {cows.length === 0
-            ? 'No active cows registered in Neon PostgreSQL yet. Use "Add Cow" above to register your first cow.'
+            ? 'No active cows registered yet. Use "Add Cow" above to register your first cow.'
             : 'No cows match your search.'}
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {filtered.map((cow) => (
-            <div key={cow.id} className="bg-white border border-[#E2E8E4] rounded-xl p-4 space-y-2.5">
+            <div key={cow.id} className="liquid-glass-elevated rounded-2xl p-4 space-y-2.5 liquid-morph">
               {editingId === cow.id ? (
                 <div className="space-y-2">
                   <input
