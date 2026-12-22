@@ -237,7 +237,7 @@ export const Screen1Login: React.FC<Screen1LoginProps> = ({
                     required
                     value={mobileNumber}
                     onChange={(e) => setMobileNumber(e.target.value)}
-                    placeholder="94432 87610"
+                    placeholder="Enter your phone number"
                     className="w-full pl-16 pr-3.5 py-3 text-sm bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-emerald-700 font-mono font-bold text-slate-900"
                   />
                 </div>

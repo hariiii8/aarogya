@@ -14,6 +14,7 @@ test('Screen1Login starts with empty auth fields and clear placeholders', () => 
   assert.ok(!src.includes("useState('9443287610')"), 'Must not prefill hardcoded phone number');
   assert.ok(!src.includes("useState('dairy@2026')"), 'Must not prefill hardcoded password');
   assert.ok(!src.includes("phoneNumber: '9443287610'"), 'Must not prefill signup phone number');
+  assert.ok(!src.includes('94432 87610'), 'Must not use sample phone number as placeholder');
 
   // Proper placeholders and labels
   assert.ok(src.includes('placeholder="Enter your full name"'));
