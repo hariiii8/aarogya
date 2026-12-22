@@ -73,10 +73,10 @@ export const LiveHerdBanner: React.FC<LiveHerdBannerProps> = ({
             {dataMode === 'demo'
               ? 'DEMO MODE · Simulated Herd Data (Explicitly Enabled)'
               : loading
-              ? 'Connecting to Neon PostgreSQL...'
+              ? 'Loading your farm data...'
               : source === 'neon'
-              ? `LIVE MODE (Neon) · ${cows.length} Registered Cow${cows.length === 1 ? '' : 's'}`
-              : `LIVE MODE · DATABASE UNAVAILABLE (${error || source})`}
+              ? `Your Farm · ${cows.length} Registered Cow${cows.length === 1 ? '' : 's'}`
+              : `Your Farm · Could Not Connect (${error || source})`}
           </span>
         </div>
         <div className="flex items-center gap-1.5">
@@ -148,7 +148,7 @@ export const LiveHerdBanner: React.FC<LiveHerdBannerProps> = ({
             className="inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded-lg bg-[#1B5E3A] text-white text-xs font-semibold disabled:opacity-50"
           >
             {saving && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
-            Save to Neon
+            Save Cow
           </button>
           {saveErr && <p className="sm:col-span-4 text-xs text-rose-700">{saveErr}</p>}
         </form>

@@ -146,7 +146,7 @@ export const LiveDevicePanel: React.FC = () => {
 
       {!loading && !error && devices.length === 0 && (
         <p className="text-xs text-[#4A5D52]">
-          No ESP32 devices registered in Neon yet. Click <strong>Register Device</strong> to associate an ESP32 unit.
+          No monitoring devices added yet. Tap <strong>Register Device</strong> to connect your farm device.
         </p>
       )}
 
