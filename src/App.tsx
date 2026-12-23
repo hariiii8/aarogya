@@ -432,7 +432,7 @@ export default function App() {
   return (
     <div
       id="app-root"
-      className="w-full min-h-screen bg-gradient-to-br from-[#F7F5EF] via-[#F7F5EF] to-[#E8DCC5]/40 flex flex-col text-[#0E4937] font-['DM_Sans','Noto_Sans',sans-serif] text-[15px] sm:text-base selection:bg-[#CFE4DF] overflow-x-hidden pt-[68px] sm:pt-[82px]"
+      className="w-full min-h-screen bg-gradient-to-br from-[#FFFAF2] via-[#F7F5EF] to-[#E8DCC5]/45 flex flex-col text-[#594638] font-['DM_Sans','Noto_Sans',sans-serif] text-[15px] sm:text-base selection:bg-[#DCECE8] overflow-x-hidden pt-[72px] sm:pt-[86px]"
     >
       {/* App Top Navigation Bar with Logo, Name, and Common Language Change */}
       <AndroidStatusBar
@@ -454,7 +454,7 @@ export default function App() {
       {/* Full Screen Content Container - responsive mobile padding to prevent cramping */}
       <main
         id="main-screen-container"
-        className="flex-1 w-full max-w-5xl mx-auto px-2.5 sm:px-6 pt-2.5 sm:pt-3 pb-24 relative overflow-x-hidden"
+        className="flex-1 w-full max-w-5xl mx-auto px-3 sm:px-6 pt-3 sm:pt-4 pb-32 sm:pb-36 relative overflow-x-hidden"
       >
         {renderScreen()}
       </main>

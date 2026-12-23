@@ -337,7 +337,7 @@ export const Screen4MyCows: React.FC<Screen4MyCowsProps> = ({
   };
 
   return (
-    <div id="screen-4-my-cows" className="space-y-3.5 sm:space-y-4 pb-24">
+    <div id="screen-4-my-cows" className="space-y-3.5 sm:space-y-4 pb-28">
       <LiveHerdBanner dataMode={dataMode} onDataModeChange={onDataModeChange} />
       {dataMode === 'live' ? (
         <LiveCowList onSelectCow={onSelectCow} />
@@ -488,24 +488,16 @@ export const Screen4MyCows: React.FC<Screen4MyCowsProps> = ({
               key={cow.id}
               id={`cow-card-item-${cow.id}`}
               onClick={() => onSelectCow(cow.id)}
-              className={`group liquid-glass-elevated liquid-morph rounded-3xl p-3.5 sm:p-5 transition-all cursor-pointer hover:shadow-md relative overflow-hidden space-y-3 ${
+              className={`group surface-ivory liquid-glass-elevated liquid-morph rounded-[28px] px-3.5 py-2.5 sm:px-4 sm:py-3 transition-all cursor-pointer hover:shadow-md relative overflow-hidden w-full max-w-full ${
                 isHigh
-                  ? 'border-2 border-rose-300/80'
+                  ? 'border border-[#D9826C]/60'
                   : isModerate
                   ? 'border border-[#C8A76B]/60'
-                  : 'border border-white/70 hover:border-[#0E4937]/30'
+                  : 'border border-[#E8DCC5]/80 hover:border-[#0E4937]/30'
               }`}
             >
-              {/* Top indicator bar for risk categorization */}
-              {isHigh && (
-                <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-rose-500 to-amber-500" />
-              )}
-              {isModerate && (
-                <div className="absolute top-0 left-0 right-0 h-1 bg-[#8A9473]" />
-              )}
-
-              {/* Main Info Row with Cow photo, Ear Tag ID, Name, RFID chip and Risk */}
-              <div className="flex items-start gap-2.5 sm:gap-3.5">
+              {/* Compact Organic Cow Row */}
+              <div className="flex items-center gap-3 min-w-0 w-full">
                 <OrganicCowBadge
                   name={cow.name}
                   id={cow.id}
@@ -524,44 +516,26 @@ export const Screen4MyCows: React.FC<Screen4MyCowsProps> = ({
                 />
 
                 <div className="flex-1 min-w-0">
-                  {/* Cow Name, ID & Risk Badge */}
-                  <div className="flex items-start justify-between gap-1.5 mb-1 flex-wrap sm:flex-nowrap">
-                    <div className="flex items-center gap-1.5 flex-wrap min-w-0">
-                      <h3 className="text-base sm:text-lg font-display font-extrabold text-slate-900 tracking-tight">
+                  <div className="flex items-center justify-between gap-2 min-w-0">
+                    <div className="flex items-center gap-1.5 min-w-0 flex-wrap">
+                      <h3 className="text-base sm:text-lg font-display font-extrabold text-[#594638] tracking-tight truncate">
                         {cow.name}
                       </h3>
-                      <span className="text-[10px] sm:text-[11px] font-mono font-bold text-sky-800 bg-sky-50 px-2 py-0.5 rounded-full border border-sky-200 shadow-2xs shrink-0">
+                      <span className="text-[10px] sm:text-[11px] font-mono font-bold text-[#594638] bg-[#EDE3D4]/80 px-2 py-0.5 rounded-full border border-[#C8A76B]/40 shrink-0">
                         {cow.id}
                       </span>
                     </div>
 
-                    {/* Risk Badge */}
-                    <div className="shrink-0">
+                    <div className="flex items-center gap-1.5 shrink-0">
                       <RiskBadge
                         risk={cow.riskLevel}
                         percentage={cow.riskPercentage}
                         size="sm"
                       />
+                      <ChevronRight className="w-4 h-4 text-[#A58F7A] group-hover:text-[#0E4937] transition-colors shrink-0" />
                     </div>
                   </div>
-
                 </div>
-              </div>
-
-              {/* Action Button: Open Cow Health Card directly */}
-              <div className="pt-0.5">
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    onSelectCow(cow.id);
-                  }}
-                  className="w-full py-2 px-3 rounded-xl bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-900 border border-slate-200/90 hover:border-emerald-300 font-bold text-[11px] sm:text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
-                >
-                  <PawPrint className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
-                  <span>{t.openHealthCard || 'Open Health Card & Diagnostic'}</span>
-                  <ChevronRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-                </button>
               </div>
             </div>
           );
