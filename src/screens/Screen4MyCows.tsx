@@ -21,6 +21,7 @@ import fallbackCowImg from '../assets/images/indian_dairy_cow_1789880270186.jpg'
 import { LiveHerdBanner } from '../components/LiveHerdBanner';
 import { LiveCowList } from '../components/LiveCowList';
 import { CowDetailView } from '../components/CowDetailView';
+import { OrganicCowBadge } from '../components/OrganicCowBadge';
 import { RiskBadge } from '../components/RiskBadge';
 import { COWS_DATA, THREE_INPUT_COW_DATA, TRANSLATIONS } from '../data/mockData';
 import { Cow, LanguageCode, RiskLevel } from '../types';
@@ -505,12 +506,14 @@ export const Screen4MyCows: React.FC<Screen4MyCowsProps> = ({
 
               {/* Main Info Row with Cow photo, Ear Tag ID, Name, RFID chip and Risk */}
               <div className="flex items-start gap-2.5 sm:gap-3.5">
-                <button
-                  type="button"
-                  aria-label={`Expand ${cow.name} health summary`}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    const rect = e.currentTarget.getBoundingClientRect();
+                <OrganicCowBadge
+                  name={cow.name}
+                  id={cow.id}
+                  photoUrl={cow.photoUrl || fallbackCowImg}
+                  fallbackUrl={fallbackCowImg}
+                  riskLevel={cow.riskLevel}
+                  riskPercentage={cow.riskPercentage}
+                  onExpand={(rect) => {
                     const dx = rect.left + rect.width / 2 - window.innerWidth / 2;
                     const dy = rect.top + rect.height / 2 - window.innerHeight / 2;
                     setMorphCow({ cow, originX: dx, originY: dy, expanded: false });
@@ -518,23 +521,7 @@ export const Screen4MyCows: React.FC<Screen4MyCowsProps> = ({
                       setMorphCow((m) => (m ? { ...m, expanded: true } : null));
                     });
                   }}
-                  className="relative shrink-0 rounded-full cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#0E4937]"
-                >
-                  <img
-                    src={cow.photoUrl || fallbackCowImg}
-                    alt={cow.name}
-                    onError={(e) => {
-                      const img = e.currentTarget;
-                      if (img.src !== fallbackCowImg) img.src = fallbackCowImg;
-                    }}
-                    className={`w-14 h-14 sm:w-18 sm:h-18 rounded-full object-cover bg-slate-100 ring-2 ${
-                      isHigh ? 'ring-rose-500' : isModerate ? 'ring-[#C8A76B]' : 'ring-[#0E4937]/40'
-                    }`}
-                  />
-                  {isHigh && (
-                    <span className="absolute -top-0.5 -right-0.5 w-3.5 h-3.5 bg-rose-600 rounded-full ring-2 ring-white animate-pulse" />
-                  )}
-                </button>
+                />
 
                 <div className="flex-1 min-w-0">
                   {/* Cow Name, ID & Risk Badge */}

@@ -35,13 +35,13 @@ export const BottomNavigation: React.FC<BottomNavigationProps> = ({
       className="fixed bottom-3 left-3 right-3 z-40 pointer-events-none pb-[env(safe-area-inset-bottom)]"
     >
       <div className="max-w-md mx-auto relative pointer-events-auto h-[68px]">
-        {/* Translucent Liquid Glass Floating Bar (warm frosted Pearl/Champagne) */}
-        <div className="absolute inset-x-0 bottom-0 h-[62px] rounded-[28px] bg-[#F7F5EF]/92 backdrop-blur-xl border border-white/85 shadow-[0_12px_36px_rgba(14,73,55,0.16),inset_0_1.5px_2px_rgba(255,255,255,0.95)] overflow-hidden">
+        {/* Translucent Liquid Glass Floating Bar (warm frosted Ivory/Champagne) */}
+        <div className="surface-ivory absolute inset-x-0 bottom-0 h-[62px] rounded-[28px] border border-[#E8DCC5]/80 shadow-[0_12px_36px_rgba(89,70,56,0.12),inset_0_1.5px_2px_rgba(255,255,255,0.95)] overflow-hidden">
           {/* Coordinated Concave U-Shaped Notch */}
           <div
             aria-hidden="true"
             style={{ left: `calc(${activeIndex * 20}% + 10% - 32px)` }}
-            className="absolute -top-1 w-16 h-7 rounded-b-full bg-[#F7F5EF]/85 border-b border-x border-white/75 shadow-inner transition-[left] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+            className="absolute -top-1 w-16 h-7 rounded-b-full bg-[#FFFAF2]/90 border-b border-x border-[#E8DCC5]/70 shadow-inner transition-[left] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
           />
         </div>
 
@@ -68,7 +68,7 @@ export const BottomNavigation: React.FC<BottomNavigationProps> = ({
               >
                 <div
                   className={`relative flex items-center justify-center transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
-                    isActive ? '-translate-y-[26px] text-white' : 'translate-y-0 text-[#0E4937]/75'
+                    isActive ? '-translate-y-[26px] text-white' : 'translate-y-0 text-[#594638]/75'
                   }`}
                 >
                   <Icon className={`w-5 h-5 ${isActive ? 'stroke-[2.3]' : 'stroke-[1.9]'}`} />
@@ -82,7 +82,7 @@ export const BottomNavigation: React.FC<BottomNavigationProps> = ({
                 {/* Stationary Label on Consistent Baseline */}
                 <span
                   className={`text-[11px] font-semibold tracking-tight mt-0.5 whitespace-nowrap leading-none ${
-                    isActive ? 'text-[#0E4937] font-bold' : 'text-[#0E4937]/70'
+                    isActive ? 'text-[#0E4937] font-bold' : 'text-[#594638]/75'
                   }`}
                 >
                   {tab.label}

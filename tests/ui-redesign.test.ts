@@ -8,7 +8,7 @@ test('BottomNavigation implements coordinated U-notch, floating emerald circle, 
     path.resolve(process.cwd(), 'src', 'components', 'BottomNavigation.tsx'),
     'utf8'
   );
-  assert.ok(nav.includes('bg-[#F7F5EF]/92'));
+  assert.ok(nav.includes('surface-ivory'));
   assert.ok(nav.includes('bg-[#0E4937]'));
   assert.ok(nav.includes('calc(${activeIndex * 20}% + 10% - 32px)'));
   assert.ok(nav.includes('calc(${activeIndex * 20}% + 10% - 24px)'));
@@ -35,9 +35,14 @@ test('My Cows and CowDetailView use Liquid Glass and circular portrait', () => {
     path.resolve(process.cwd(), 'src', 'components', 'CowDetailView.tsx'),
     'utf8'
   );
+  const organicBadge = fs.readFileSync(
+    path.resolve(process.cwd(), 'src', 'components', 'OrganicCowBadge.tsx'),
+    'utf8'
+  );
   assert.ok(myCows.includes('liquid-glass-elevated'));
   assert.ok(myCows.includes('liquid-morph'));
-  assert.ok(myCows.includes('getBoundingClientRect'));
+  assert.ok(myCows.includes('OrganicCowBadge'));
+  assert.ok(organicBadge.includes('getBoundingClientRect'));
   assert.ok(myCows.includes('aria-modal="true"'));
   assert.ok(myCows.includes("e.key === 'Escape'"));
   assert.ok(!myCows.includes('4 Telemetry Stat Badges Row'), 'Default My Cows row must not display sensor telemetry grid');

@@ -154,3 +154,41 @@ button {
     0 10px 30px rgba(14, 73, 55, 0.08),
     inset 0 1px 1px rgba(255, 255, 255, 0.88);
 }
+
+/* === AAROGYA Organic Wellness Design System === */
+:root {
+  --aarogya-ivory: #FFFAF2;
+  --aarogya-pearl: #F7F5EF;
+  --aarogya-champagne: #E8DCC5;
+  --aarogya-sage: #E4EBDD;
+  --aarogya-aqua: #DCECE8;
+  --aarogya-peach: #F2D9CC;
+  --aarogya-sand: #EDE3D4;
+  --aarogya-cocoa: #594638;
+  --aarogya-taupe: #A58F7A;
+  --aarogya-emerald: #0E4937;
+  --aarogya-forest-muted: #547568;
+  --aarogya-gold: #C8A76B;
+}
+
+.surface-ivory {
+  background: rgba(255, 250, 242, 0.92);
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  border: 1px solid rgba(232, 220, 197, 0.7);
+  box-shadow: 0 8px 24px rgba(89, 70, 56, 0.06);
+}
+
+.surface-champagne {
+  background: linear-gradient(145deg, rgba(255, 250, 242, 0.90), rgba(232, 220, 197, 0.65));
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(255, 250, 242, 0.85);
+  box-shadow: 0 8px 24px rgba(89, 70, 56, 0.06);
+}
+
+.surface-peach {
+  background: linear-gradient(145deg, rgba(255, 250, 242, 0.90), rgba(242, 217, 204, 0.65));
+  border: 1px solid rgba(242, 217, 204, 0.85);
+  box-shadow: 0 8px 24px rgba(89, 70, 56, 0.05);
+}

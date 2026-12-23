@@ -200,20 +200,20 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
   const c = WELCOME_COPY[currentLang] || WELCOME_COPY.en;
 
   return (
-    <div id="welcome-landing-page" className="min-h-screen bg-[#F8FAF9] text-[#18352F] flex flex-col scroll-smooth">
+    <div id="welcome-landing-page" className="min-h-screen bg-[#FFFAF2] text-[#594638] flex flex-col scroll-smooth">
       {/* Top Navigation */}
-      <header className="sticky top-0 z-30 bg-white/90 backdrop-blur-lg border-b border-[#005F46]/10">
+      <header className="sticky top-0 z-30 bg-[#FFFAF2]/90 backdrop-blur-lg border-b border-[#E8DCC5]/80">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
           <a href="#home" className="flex items-center shrink-0">
             <BrandLogo variant="horizontal" theme="light" size="md" alt="AAROGYA" />
           </a>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-7 text-sm font-semibold text-[#18352F]">
-            <a href="#home" className="hover:text-[#005F46] transition-colors">{c.navHome}</a>
-            <a href="#about" className="hover:text-[#005F46] transition-colors">{c.navAbout}</a>
-            <a href="#features" className="hover:text-[#005F46] transition-colors">{c.navFeatures}</a>
-            <div className="flex items-center gap-1 bg-[#DDF3E9]/70 p-1 rounded-xl border border-[#005F46]/15">
+          <nav className="hidden md:flex items-center gap-7 text-sm font-semibold text-[#594638]">
+            <a href="#home" className="hover:text-[#0E4937] transition-colors">{c.navHome}</a>
+            <a href="#about" className="hover:text-[#0E4937] transition-colors">{c.navAbout}</a>
+            <a href="#features" className="hover:text-[#0E4937] transition-colors">{c.navFeatures}</a>
+            <div className="flex items-center gap-1 bg-[#E8DCC5]/60 p-1 rounded-xl border border-[#C8A76B]/30">
               {LANGS.map((l) => (
                 <button
                   key={l.code}
@@ -221,8 +221,8 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
                   onClick={() => onSelectLang(l.code)}
                   className={`px-2.5 py-0.5 rounded-lg text-xs font-bold cursor-pointer transition-colors ${
                     currentLang === l.code
-                      ? 'bg-[#005F46] text-white shadow-xs'
-                      : 'text-[#18352F] hover:bg-white/80'
+                      ? 'bg-[#0E4937] text-white shadow-xs'
+                      : 'text-[#594638] hover:bg-white/80'
                   }`}
                 >
                   {l.label}
@@ -232,7 +232,7 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
             <button
               type="button"
               onClick={onGetStarted}
-              className="px-5 py-2 rounded-xl bg-[#005F46] hover:bg-[#006B50] active:scale-[0.98] text-white text-sm font-bold transition-all shadow-xs cursor-pointer"
+              className="px-5 py-2 rounded-full bg-[#0E4937] hover:bg-[#0B3A2C] active:scale-[0.98] text-white text-sm font-bold transition-all shadow-xs cursor-pointer"
             >
               {c.navLogin}
             </button>
@@ -284,15 +284,15 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
         )}
       </header>
 
-      {/* Immersive Full-Bleed Photographic Hero */}
+      {/* Immersive Full-Bleed Photographic Hero with Warm Ivory/Champagne Wellness Overlay */}
       <section id="home" className="relative min-h-[78vh] sm:min-h-[84vh] flex items-center overflow-hidden">
         <img
           src={heroCowImg}
           alt="Healthy dairy cows on a clean green farm in natural daylight"
           className="absolute inset-0 w-full h-full object-cover object-center scale-[1.01]"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#06241B]/95 via-[#005F46]/75 to-[#06241B]/30" />
-        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#F8FAF9] to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#594638]/90 via-[#594638]/65 to-[#E8DCC5]/30" />
+        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#FFFAF2] to-transparent" />
 
         <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24 w-full">
           <div className="max-w-2xl space-y-6 text-white">
