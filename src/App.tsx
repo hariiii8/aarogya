@@ -32,11 +32,36 @@ import {
 } from './types';
 
 export default function App() {
+  // Session persistence helper (no passwords stored; validates expiry)
+  const [initialSession] = useState<{ farmerName: string; expiresAt: number } | null>(() => {
+    try {
+      const raw = localStorage.getItem('aarogya_auth_session');
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (
+        parsed &&
+        typeof parsed.farmerName === 'string' &&
+        parsed.farmerName.trim().length > 0 &&
+        typeof parsed.expiresAt === 'number' &&
+        parsed.expiresAt > Date.now()
+      ) {
+        return parsed;
+      }
+      localStorage.removeItem('aarogya_auth_session');
+      return null;
+    } catch {
+      return null;
+    }
+  });
+
   // Navigation state
-  const [currentScreen, setCurrentScreen] = useState<AppScreen>('screen_1_login');
-  const [showWelcome, setShowWelcome] = useState<boolean>(() =>
-    typeof window !== 'undefined' ? window.location.pathname !== '/login' : true
+  const [currentScreen, setCurrentScreen] = useState<AppScreen>(() =>
+    initialSession ? 'screen_3_home' : 'screen_1_login'
   );
+  const [showWelcome, setShowWelcome] = useState<boolean>(() => {
+    if (initialSession) return false;
+    return typeof window !== 'undefined' ? window.location.pathname !== '/login' : true;
+  });
   const [activeTab, setActiveTab] = useState<BottomTabType>('home');
   const [previousScreen, setPreviousScreen] = useState<AppScreen>('screen_3_home');
 
@@ -135,6 +160,18 @@ export default function App() {
   // - If standard login: goes directly to Dairy Dashboard (screen_3_home) without repeating setup!
   const handleLoginSuccess = (name?: string, isNewAccount: boolean = false) => {
     const cleanName = name && name.trim() ? name.trim() : farmerName;
+    try {
+      localStorage.setItem(
+        'aarogya_auth_session',
+        JSON.stringify({
+          farmerName: cleanName,
+          authenticatedAt: Date.now(),
+          expiresAt: Date.now() + 7 * 24 * 60 * 60 * 1000,
+        })
+      );
+    } catch {
+      // ignore storage errors
+    }
     setFarmerName(cleanName);
     setFarmSetup((prev) => ({ ...prev, farmerName: cleanName }));
     setPreviousScreen(currentScreen);
@@ -241,7 +278,13 @@ export default function App() {
 
   // Logout
   const handleLogout = () => {
+    try {
+      localStorage.removeItem('aarogya_auth_session');
+    } catch {
+      // ignore storage errors
+    }
     setCurrentScreen('screen_1_login');
+    setShowWelcome(true);
     showToast('Logged out successfully');
   };
 
