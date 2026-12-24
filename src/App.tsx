@@ -430,16 +430,17 @@ export default function App() {
   }
 
   const isDashboardHome = showBottomNav && activeTab === 'home';
+  const showLegacyTopBar = showBottomNav && activeTab !== 'home';
 
   return (
     <div
       id="app-root"
-      className={`w-full min-h-screen bg-gradient-to-br from-[#FFFAF2] via-[#F7F5EF] to-[#E8DCC5]/45 flex flex-col text-[#594638] font-['DM_Sans','Noto_Sans',sans-serif] text-[15px] sm:text-base selection:bg-[#DCECE8] overflow-x-hidden ${
-        isDashboardHome ? 'pt-3 sm:pt-4' : 'pt-[72px] sm:pt-[86px]'
+      className={`w-full min-h-screen bg-gradient-to-br from-[#FFFAF2] via-[#F7F5EF] to-[#E8DCC5]/45 flex flex-col text-[#594638] font-['DM_Sans','Noto_Sans',sans-serif] text-[15px] sm:text-base selection:bg-[#DCECE8] overflow-x-clip ${
+        showLegacyTopBar ? 'pt-[72px] sm:pt-[86px]' : 'pt-2 sm:pt-3'
       }`}
     >
-      {/* App Top Navigation Bar (omitted on Dashboard where the expanding Liquid Glass header is the sole header) */}
-      {!isDashboardHome && (
+      {/* App Top Navigation Bar (omitted on Welcome, Login/Auth, and Dashboard Home) */}
+      {showLegacyTopBar && (
         <AndroidStatusBar
           currentLang={currentLang}
           onSelectLang={(lang) => {
@@ -460,7 +461,7 @@ export default function App() {
       {/* Full Screen Content Container - responsive mobile padding to prevent cramping */}
       <main
         id="main-screen-container"
-        className="flex-1 w-full max-w-5xl mx-auto px-3 sm:px-6 pt-3 sm:pt-4 pb-32 sm:pb-36 relative overflow-x-hidden"
+        className="flex-1 w-full max-w-5xl mx-auto px-3 sm:px-6 pt-3 sm:pt-4 pb-32 sm:pb-36 relative overflow-x-clip"
       >
         {renderScreen()}
       </main>

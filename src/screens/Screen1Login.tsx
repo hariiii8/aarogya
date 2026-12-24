@@ -155,16 +155,30 @@ export const Screen1Login: React.FC<Screen1LoginProps> = ({
         className="pointer-events-none absolute bottom-12 -right-16 w-80 h-80 rounded-full bg-[#F2D9CC]/60 blur-3xl"
       />
 
-      <div className="relative z-10 w-full max-w-md space-y-6">
-        <div className="flex flex-col items-center text-center gap-3">
+      <div className="relative z-10 w-full max-w-md space-y-5">
+        {/* AAROGYA Branding Above the Card (No Old Header) */}
+        <div className="flex justify-center">
           <BrandLogo variant="horizontal" theme="light" size="md" alt="AAROGYA" />
-          <h1 className="text-2xl sm:text-3xl font-display font-extrabold text-[#594638] tracking-tight">
-            {view === 'login' && 'Welcome back'}
-            {view === 'otp' && 'Login with OTP'}
-            {view === 'register' && 'Create account'}
-            {view === 'forgot' && 'Reset password'}
-          </h1>
         </div>
+
+        {/* ONE Large Tinted Liquid Glass Card */}
+        <div
+          id="auth-glass-card"
+          className="w-full rounded-[34px] bg-gradient-to-br from-[#F7F5EF]/78 via-[#E8DCC5]/48 to-[#E4EBDD]/55 backdrop-blur-2xl border border-white/85 shadow-[0_24px_60px_rgba(89,70,56,0.12),inset_0_1.5px_2px_rgba(255,255,255,0.95)] p-6 sm:p-8 space-y-5 transition-all duration-300"
+        >
+          <div className="text-center space-y-1">
+            <h1 className="text-2xl sm:text-3xl font-display font-extrabold text-[#594638] tracking-tight">
+              {view === 'login' && 'Welcome back'}
+              {view === 'otp' && 'Login with OTP'}
+              {view === 'register' && 'Create account'}
+              {view === 'forgot' && 'Reset password'}
+            </h1>
+            {view === 'login' && (
+              <p className="text-sm text-[#594638]/75">
+                Sign in to monitor your herd&apos;s health.
+              </p>
+            )}
+          </div>
 
         {errorMsg && (
           <div
@@ -571,6 +585,7 @@ export const Screen1Login: React.FC<Screen1LoginProps> = ({
             </div>
           </form>
         )}
+        </div>
       </div>
     </div>
   );

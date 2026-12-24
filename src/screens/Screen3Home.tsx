@@ -47,7 +47,7 @@ export const Screen3Home: React.FC<Screen3HomeProps> = ({
   onNavigateTab,
 }) => {
   const activeFarmerName = farmSetup?.farmerName?.trim() || farmerName || 'Farmer';
-  const [isCollapsed, setIsCollapsed] = useState(false);
+  const [progress, setProgress] = useState(0);
   const rafRef = useRef<number | null>(null);
 
   useEffect(() => {
@@ -55,7 +55,7 @@ export const Screen3Home: React.FC<Screen3HomeProps> = ({
       typeof window !== 'undefined' &&
       window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) {
-      setIsCollapsed(false);
+      setProgress(0);
       return;
     }
 
@@ -64,14 +64,12 @@ export const Screen3Home: React.FC<Screen3HomeProps> = ({
       rafRef.current = window.requestAnimationFrame(() => {
         rafRef.current = null;
         const y = window.scrollY || 0;
-        setIsCollapsed((prev) => {
-          if (!prev && y > 85) return true;
-          if (prev && y < 40) return false;
-          return prev;
-        });
+        const next = Math.min(1, Math.max(0, y / 160));
+        setProgress(next);
       });
     };
 
+    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => {
       window.removeEventListener('scroll', onScroll);
@@ -111,19 +109,23 @@ export const Screen3Home: React.FC<Screen3HomeProps> = ({
 
   return (
     <div id="screen-3-home" className="space-y-6 pb-28">
-      {/* A & B: SINGLE PERSISTENT EXPANDING + COLLAPSING LIQUID GLASS HEADER (OPTION B) */}
+      {/* A & B: SINGLE PERSISTENT CONTINUOUSLY COLLAPSING LIQUID GLASS HEADER */}
       <div
         id="dashboard-collapsing-header-wrapper"
-        className={`sticky top-3 z-30 transition-[padding] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
-          isCollapsed ? 'px-2 sm:px-4' : 'px-0'
-        }`}
+        className="sticky top-3 z-30"
+        style={{
+          paddingLeft: `${Math.round(progress * 12)}px`,
+          paddingRight: `${Math.round(progress * 12)}px`,
+        }}
       >
         <section
           id="dashboard-liquid-glass-header"
           aria-label="Dashboard Header"
-          className={`w-full bg-gradient-to-br from-[#E4EBDD]/78 via-[#DCECE8]/62 to-[#E8DCC5]/55 backdrop-blur-2xl border border-white/80 shadow-[0_14px_40px_rgba(14,73,55,0.12),inset_0_1.5px_2px_rgba(255,255,255,0.9)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none overflow-hidden ${
-            isCollapsed ? 'rounded-full px-4 py-2.5' : 'rounded-[32px] p-5 sm:p-6'
-          }`}
+          style={{
+            borderRadius: `${Math.round(32 + progress * 16)}px`,
+            padding: `${Math.round(20 - progress * 10)}px ${Math.round(22 - progress * 6)}px`,
+          }}
+          className="w-full bg-gradient-to-br from-[#E4EBDD]/82 via-[#DCECE8]/68 to-[#E8DCC5]/58 backdrop-blur-2xl border border-white/80 shadow-[0_14px_40px_rgba(14,73,55,0.12),inset_0_1.5px_2px_rgba(255,255,255,0.9)] overflow-hidden"
         >
           {/* TOP ROW: AAROGYA Logo, Notification Icon, Profile Avatar */}
           <div className="flex items-center justify-between gap-3">
@@ -152,13 +154,16 @@ export const Screen3Home: React.FC<Screen3HomeProps> = ({
             </div>
           </div>
 
-          {/* EXPANDABLE BODY: Middle Section + 5 Cow Avatars (fades & collapses smoothly together) */}
+          {/* EXPANDABLE BODY: Middle Section + 5 Cow Avatars (continuous scroll-linked fade & collapse) */}
           <div
-            className={`transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none overflow-hidden ${
-              isCollapsed
-                ? 'max-h-0 opacity-0 mt-0 pointer-events-none'
-                : 'max-h-[420px] opacity-100 mt-4'
-            }`}
+            style={{
+              maxHeight: `${Math.round((1 - progress) * 320)}px`,
+              opacity: Math.max(0, 1 - progress * 1.35),
+              marginTop: `${Math.round((1 - progress) * 16)}px`,
+              transform: `translateY(${Math.round(-progress * 12)}px)`,
+              pointerEvents: progress > 0.75 ? 'none' : 'auto',
+            }}
+            className="overflow-hidden"
           >
             {/* MIDDLE SECTION: Greeting + Name + Welcome + Right-Anchored Herd Health Ring */}
             <div className="flex items-center justify-between gap-4">
