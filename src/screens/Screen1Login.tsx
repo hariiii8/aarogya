@@ -143,7 +143,7 @@ export const Screen1Login: React.FC<Screen1LoginProps> = ({
   return (
     <div
       id="screen-1-login"
-      className="min-h-[calc(100dvh-90px)] w-full flex flex-col items-center justify-center px-4 py-8 relative overflow-hidden"
+      className="min-h-[calc(100dvh-90px)] w-full flex flex-col items-center justify-start sm:justify-center px-4 py-6 sm:py-8 pb-12 relative overflow-y-auto overflow-x-hidden"
     >
       {/* Ambient organic shapes behind glass so backdrop blur & refraction are clearly visible */}
       <div
@@ -236,7 +236,7 @@ export const Screen1Login: React.FC<Screen1LoginProps> = ({
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
               </div>
-              <div className="flex justify-end mt-1.5">
+              <div className="flex justify-end mt-2.5 mb-1">
                 <button
                   id="forgot-password-btn"
                   type="button"

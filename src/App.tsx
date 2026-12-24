@@ -429,27 +429,33 @@ export default function App() {
     );
   }
 
+  const isDashboardHome = showBottomNav && activeTab === 'home';
+
   return (
     <div
       id="app-root"
-      className="w-full min-h-screen bg-gradient-to-br from-[#FFFAF2] via-[#F7F5EF] to-[#E8DCC5]/45 flex flex-col text-[#594638] font-['DM_Sans','Noto_Sans',sans-serif] text-[15px] sm:text-base selection:bg-[#DCECE8] overflow-x-hidden pt-[72px] sm:pt-[86px]"
+      className={`w-full min-h-screen bg-gradient-to-br from-[#FFFAF2] via-[#F7F5EF] to-[#E8DCC5]/45 flex flex-col text-[#594638] font-['DM_Sans','Noto_Sans',sans-serif] text-[15px] sm:text-base selection:bg-[#DCECE8] overflow-x-hidden ${
+        isDashboardHome ? 'pt-3 sm:pt-4' : 'pt-[72px] sm:pt-[86px]'
+      }`}
     >
-      {/* App Top Navigation Bar with Logo, Name, and Common Language Change */}
-      <AndroidStatusBar
-        currentLang={currentLang}
-        onSelectLang={(lang) => {
-          setCurrentLang(lang);
-          showToast(
-            lang === 'en'
-              ? 'Language changed to English'
-              : lang === 'hi'
-              ? 'भाषा हिंदी में बदली गई'
-              : lang === 'pa'
-              ? 'ਭਾਸ਼ਾ ਪੰਜਾਬੀ ਵਿੱਚ ਬਦਲੀ ਗਈ'
-              : 'மொழி தமிழுக்கு மாற்றப்பட்டது'
-          );
-        }}
-      />
+      {/* App Top Navigation Bar (omitted on Dashboard where the expanding Liquid Glass header is the sole header) */}
+      {!isDashboardHome && (
+        <AndroidStatusBar
+          currentLang={currentLang}
+          onSelectLang={(lang) => {
+            setCurrentLang(lang);
+            showToast(
+              lang === 'en'
+                ? 'Language changed to English'
+                : lang === 'hi'
+                ? 'भाषा हिंदी में बदली गई'
+                : lang === 'pa'
+                ? 'ਭਾਸ਼ਾ ਪੰਜਾਬੀ ਵਿੱਚ ਬਦਲੀ ਗਈ'
+                : 'மொழி தமிழுக்கு மாற்றப்பட்டது'
+            );
+          }}
+        />
+      )}
 
       {/* Full Screen Content Container - responsive mobile padding to prevent cramping */}
       <main
